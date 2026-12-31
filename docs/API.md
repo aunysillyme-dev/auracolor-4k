@@ -36,6 +36,10 @@ Input limits are 16,000,000 pixels and 16,384 pixels per side. Enlargement requi
 
 A 960 × 96 input uses 368,640 bytes. A successful enlargement returns 3,840 × 384 pixels in 5,898,240 bytes. The browser checks the result, encodes the PNG and drops results if the edit changed. It blocks redirects and does not retry. Canceling stops the browser request. Bytes already transmitted may have reached the host.
 
+## Time limits
+
+For this local development service, allow five minutes for grading and Classic. Neural jobs have a minimum of five minutes. Allow two minutes of setup plus 30 seconds per started input megapixel for Fast or two minutes per started input megapixel for Quality. A 2,508 × 2,508 Quality job gets 16 minutes. The largest eligible Quality job gets 32 minutes. The client allows one additional minute for transfer and encoding. Cancel remains available throughout the request.
+
 ## Integration
 
 1. Run `npm run build:connected` in the editor checkout.
