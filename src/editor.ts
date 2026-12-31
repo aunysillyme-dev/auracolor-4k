@@ -1,3 +1,4 @@
+import {renderBudget} from './budget.js'
 import {correct, defaults, hex, histogram, plugins, runPlugins, size4k, type Adjustments} from './core.js'
 
 const el = <T extends HTMLElement = HTMLElement>(id:string) => document.getElementById(id) as T
@@ -313,8 +314,8 @@ if (CONNECTED) {
     const controller=active=new AbortController()
     send.disabled=mode.disabled=true
     cancel.hidden=false
-    status.textContent='Processing this edit with AuraLume…'
-    const timeout=setTimeout(()=>controller.abort('timeout'),310_000)
+    status.textContent='Processing this edit with AuraLume…'+(choice==='quality'?' Large photos can take several minutes.':'')
+    const timeout=setTimeout(()=>controller.abort('timeout'),renderBudget(w,h,choice)+60_000)
     const out=document.createElement('canvas')
     try {
       const response=await fetch('/api/auralume/v1/render',{
