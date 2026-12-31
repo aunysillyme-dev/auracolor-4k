@@ -102,7 +102,7 @@ On the official site, supported browsers cache the editor after the first online
 3. Review the destination and privacy terms before sending a sensitive photo.
 4. Choose **Send pixels & save PNG** to submit your full edited image. The filename and original metadata stay on your device.
 
-Service availability and usage limits apply. If the service is unavailable, use **Save PNG** for local export.
+The official service shares **100 minutes each month** across all users. Time resets on the first day of each month at 00:00 UTC. If there is too little time left for your render, you can [ask Auny for more time](mailto:auny@aunysillyme.com?subject=AuraColor%204K%20-%20More%20AuraLume%20time). Local editing and **Save PNG** stay available without using any minutes.
 
 ```mermaid
 flowchart LR

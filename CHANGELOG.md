@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1] - 2026-12-31
+
+### Changed
+
+- Explain when the shared AuraLume allowance is too low for a render. Include the reset date, a way to request more time and a reminder that local export stays available.
+- Give separate guidance for a busy renderer and temporary request limits.
+
 ## [0.2.0] - 2026-12-31
 
 ### Added

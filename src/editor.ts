@@ -210,6 +210,7 @@ function show(image:ImageBitmap|HTMLImageElement,w:number,h:number,name:string,d
   const pixels=ctx.getImageData(0,0,w,h)
   input.width=input.height=1
   original=pixels
+  if(el('engineStatus').querySelector('.monthly-limit')) el('engineStatus').textContent=''
   startBins=histogram(pixels.data)
   for (const canvas of [source,result]) { canvas.width=w;canvas.height=h }
   context(source).putImageData(pixels,0,0)
@@ -307,6 +308,18 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
   const send=el<HTMLButtonElement>('render')
   const cancel=el<HTMLButtonElement>('cancel')
   const status=el('engineStatus')
+  function showMonthlyLimit(headers:Headers){
+    const template=el<HTMLTemplateElement>('monthlyLimit')
+    const notice=document.importNode(template.content,true)
+    const reset=new Date(headers.get('X-AuraLume-Reset') ?? '')
+    if(reset.getUTCDate()===1 && reset.getTime()%86_400_000===0){
+      notice.querySelector('.reset-date')!.textContent=reset.toLocaleDateString('en-US',{
+        timeZone:'UTC',month:'long',day:'numeric',year:'numeric'
+      })
+    }
+    status.replaceChildren(notice)
+    status.scrollIntoView({block:'nearest'})
+  }
   mode.onchange=()=>{status.textContent=''}
   let active:AbortController|undefined
   const connection=el('connection')
@@ -379,6 +392,18 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
       })
       reached=true
       connection.textContent='Online'
+      if(response.status===429){
+        const code=response.headers.get('X-AuraLume-Error')
+        if(code==='monthly_limit' || code==='busy' || code==='rate_limit'){
+          await response.body?.cancel()
+          controller.signal.throwIfAborted()
+          // A refusal contains no stale pixels. Keep the actual reason even if a slider moved.
+          if(code==='monthly_limit')showMonthlyLimit(response.headers)
+          else status.textContent=code==='busy'?'AuraLume is busy. Try again shortly or use Save PNG locally.':
+            'Too many requests. Wait a minute before trying again or use Save PNG locally.'
+          return
+        }
+      }
       if(!response.ok) {
         const reason=response.headers.get('content-type')?.startsWith('text/plain') ? await response.text() : ''
         throw Error('HTTP '+response.status+' '+reason)
