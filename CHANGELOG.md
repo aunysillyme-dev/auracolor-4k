@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- The optional connected client allows more time for large neural renders and keeps the Cancel action available. The standalone file is unchanged.
+- The optional connected client allows more time for large neural renders and keeps the Cancel action available. The standalone editor keeps the same offline behavior.
 
 ## [0.1.0] - 2026-12-31
 
