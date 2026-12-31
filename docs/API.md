@@ -45,11 +45,11 @@ For HTTP 429, check `X-AuraLume-Error` before choosing a message.
 
 | Value | Meaning | User action |
 | --- | --- | --- |
-| `monthly_limit` | The remaining shared allowance cannot cover this request | Show the reset date, offer local export and let the user [contact Auny](mailto:auny@aunysillyme.com?subject=AuraColor%204K%20-%20More%20AuraLume%20time) about more time |
+| `monthly_limit` | The remaining shared allowance cannot cover this request | Show the reset date, offer local export and let the user request more time by [email](mailto:auny@aunysillyme.com?subject=AuraColor%204K%20-%20More%20AuraLume%20time) or [X DM](https://x.com/messages/compose?recipient_id=153438388) |
 | `busy` | Another image is processing | Try again shortly |
 | `rate_limit` | Too many requests in a short window | Wait a minute before trying again |
 
-The monthly response includes `X-AuraLume-Reset` as the next month's start in ISO 8601 UTC and `Retry-After` in seconds. Expose these headers and the error code to allowed browser origins. Never automatically retry an upload. Use a fixed contact link and keep photo data out of email. Independent hosts should set their own support destination.
+The monthly response includes `X-AuraLume-Reset` as the next month's start in ISO 8601 UTC and `Retry-After` in seconds. Expose these headers and the error code to allowed browser origins. Never automatically retry an upload. Use fixed contact links and keep photo data out of both links. Open X in a separate tab without a referrer. Independent hosts should set their own support destination.
 
 ## Optional progress stream
 
