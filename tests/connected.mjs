@@ -12,17 +12,19 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/us
 try {
   const page=await browser.newPage({viewport:{width:1360,height:900},acceptDownloads:true})
   const errors=[],external=[],posts=[]
-  let interrupt=false
+  let interrupt=false,holdGrade=false,release
+  const gate=new Promise(resolve=>{release=resolve})
   page.setDefaultTimeout(6000)
   page.on('pageerror',e=>errors.push(e.message))
   page.on('request',r=>{if(r.method()==='POST') posts.push(r)})
-  await page.route('**/*',route=>{
+  await page.route('**/*',async route=>{
     const r=route.request()
     if(!r.url().startsWith(origin+'/') && !/^(data|blob):/.test(r.url())) {
       external.push(r.url())
       return route.abort()
     }
     if(interrupt && r.url()===endpoint && r.method()==='POST') return route.abort('failed')
+    if(holdGrade && r.url()===endpoint && r.method()==='POST') await gate
     return route.continue()
   })
 
@@ -67,6 +69,19 @@ try {
   await page.waitForSelector('#engineMode')
   await checkLayout()
   assert.equal(posts.length,0,'Opening the editor must stay local')
+  for(const [w,h,mode,reason] of [[3840,2,'classic','already 4K'],[800,96,'fast','960'],[960,64,'quality','transparency']]){
+    const image=await page.evaluate(([w,h])=>{
+      const c=document.createElement('canvas');c.width=w;c.height=h
+      return c.toDataURL().split(',')[1]
+    },[w,h])
+    const name='blocked-'+mode+'.png'
+    await page.locator('#file').setInputFiles({name,mimeType:'image/png',buffer:Buffer.from(image,'base64')})
+    await page.getByText(name,{exact:true}).waitFor()
+    await page.selectOption('#engineMode',mode)
+    await page.click('#render')
+    await page.waitForFunction(reason=>document.querySelector('#engineStatus').textContent.includes(reason),reason)
+    assert.equal(posts.length,0,'Unsupported inputs must stay local')
+  }
   const data=await page.evaluate(()=>{
     const c=document.createElement('canvas')
     c.width=960;c.height=96
@@ -95,12 +110,21 @@ try {
     const count=posts.length
     await page.selectOption('#engineMode',mode)
     assert.equal(posts.length,count,'Selecting a mode must stay local')
+    holdGrade=mode==='grade'
+    const changeLocalOutput=async()=>{
+      if(!holdGrade)return
+      await page.waitForRequest(endpoint)
+      await page.selectOption('#size','4k')
+      release()
+    }
     const [response,download]=await Promise.all([
       page.waitForResponse(r=>r.url()===endpoint && r.request().method()==='POST',{timeout:60000}),
       page.waitForEvent('download',{timeout:60000}),
+      changeLocalOutput(),
       page.click('#render'),
     ])
     assert.equal(posts.length,count+1)
+    holdGrade=false
     const input=checkPost(posts[count],mode)
     assert.equal(response.request(),posts[count])
     assert.equal(response.status(),200)

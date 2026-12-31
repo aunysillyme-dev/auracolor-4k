@@ -12,7 +12,8 @@ permissions: {}
 
 jobs:
   cla:
-    if: ${{ !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) && github.event.pull_request.user.type != 'Bot' }}
+    # The maintainer's public account ID also identifies the owner when event membership is hidden.
+    if: ${{ github.event.pull_request.user.id != 126729345 && !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) && github.event.pull_request.user.type != 'Bot' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check Contributor License Agreement

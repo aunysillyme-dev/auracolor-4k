@@ -42,4 +42,4 @@ A 960 × 96 input uses 368,640 bytes. A successful enlargement returns 3,840 × 
 2. Serve `dist/AuraColor-4K-Connected.html` and the render route on the same origin.
 3. For the development integration test, serve the page at `http://127.0.0.1:4179/` and run `npm run test:connected` from the editor checkout. The test uses a synthetic gradient.
 
-The interface does not grant service access. An independent implementation should identify its own processor in the UI. A production host must provide access control, a privacy policy, resource limits, cancellation and appropriate transport security. Store no service credentials in the browser build.
+The interface does not grant service access. For an independent implementation, change the processor label in `src/connected.html`, status text and filenames in `src/editor.ts` and the About text in `scripts/bundle.mjs` before building the editor. Update the integration test to expect the new label. Keep the v1 route unchanged for compatibility. A production host must provide access control, a privacy policy, resource limits, cancellation and appropriate transport security. Store no service credentials in the browser build.

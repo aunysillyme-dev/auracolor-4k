@@ -117,7 +117,7 @@ for (const key of Object.keys(controls) as Slider[]) {
 }
 for (const plugin of plugins) filter.add(new Option(plugin.name,plugin.id))
 filter.onchange = schedule
-size.onchange = () => { revision++; tell(''); updateSave() }
+size.onchange = () => { tell(''); updateSave() }
 
 function compare() {
   const cut = view === 'wipe' ? split.value : view === 'edited' ? '0' : '100'
@@ -248,6 +248,7 @@ save.onclick=()=>{
   if(frame) paint()
   if(!adjusted||busy)return
   const token=revision
+  const localSize=size.value
   busy=true
   updateSave()
   const {width,height}=outputSize()
@@ -262,7 +263,7 @@ save.onclick=()=>{
     ctx.drawImage(result,0,0,width,height)
     out.toBlob(blob=>{
       done()
-      if(token!==revision)return tell('The edit changed. Save again to export the latest settings.')
+      if(token!==revision || localSize!==size.value)return tell('The edit changed. Save again to export the latest settings.')
       if(!blob)return tell('The browser could not encode this PNG.')
       download(blob,'AuraColor',width,height)
       tell('PNG ready · '+width+' × '+height)
@@ -284,6 +285,7 @@ if (CONNECTED) {
   const send=el<HTMLButtonElement>('render')
   const cancel=el<HTMLButtonElement>('cancel')
   const status=el('engineStatus')
+  mode.onchange=()=>{status.textContent=''}
   let active:AbortController|undefined
   cancel.onclick=()=>active?.abort()
   send.onclick=async()=>{
@@ -291,6 +293,21 @@ if (CONNECTED) {
     if(!adjusted || active)return
     const {width:w,height:h,data}=adjusted
     const choice=mode.value
+    const longest=Math.max(w,h)
+    if(choice!=='grade' && longest>=3840) {
+      status.textContent='This image is already 4K or larger. Choose Auto grade.'
+      return
+    }
+    if(choice==='fast' || choice==='quality') {
+      if(longest<960 || Math.min(w,h)<64) {
+        status.textContent='Neural enlargement needs at least 960 pixels on the long edge and 64 on the short edge. Choose Classic.'
+        return
+      }
+      for(let i=3;i<data.length;i+=4) if(data[i]!==255) {
+        status.textContent='Choose Classic to preserve transparency.'
+        return
+      }
+    }
     const token=revision
     const {width,height}=choice==='grade'?{width:w,height:h}:size4k(w,h)
     const controller=active=new AbortController()
