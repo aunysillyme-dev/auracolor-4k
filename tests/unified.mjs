@@ -16,16 +16,18 @@ const cors={
   'access-control-allow-origin':'null',
   'access-control-allow-methods':'POST, OPTIONS',
   'access-control-allow-headers':'accept, content-type, x-width, x-height, x-mode',
-  'access-control-expose-headers':'x-width, x-height',
+  'access-control-expose-headers':'x-width, x-height, x-auralume-error, x-auralume-reset, retry-after',
 }
 const tmp=await mkdtemp(resolve(tmpdir(),'auracolor-'))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',chromiumSandbox:true})
 let release
 const held=new Promise(resolve=>{release=resolve})
 try {
-  const page=await browser.newPage({viewport:{width:1360,height:900},offline:true,acceptDownloads:true})
+  const page=await browser.newPage({viewport:{width:1360,height:900},offline:true,acceptDownloads:true,timezoneId:'America/Los_Angeles'})
   const context=page.context()
   const errors=[],network=[],posts=[],downloads=[]
+  let rejection,releaseDenial
+  const pendingDenial=new Promise(resolve=>{releaseDenial=resolve})
   page.setDefaultTimeout(6000)
   page.on('pageerror',e=>errors.push(e.message))
   page.on('download',d=>downloads.push(d.suggestedFilename()))
@@ -40,6 +42,11 @@ try {
     if(request.method()!=='POST') return route.abort()
     posts.push(request)
     if(posts.length===2) await held
+    if(posts.length===4) await pendingDenial
+    if(rejection)return route.fulfill({
+      status:429,headers:{...cors,'content-type':'text/plain',...rejection},
+      body:'<a href="https://example.invalid/">Untrusted link</a>'
+    })
     return route.fulfill({
       status:200,
       headers:{...cors,'content-type':mime,'x-width':String(width),'x-height':String(height)},
@@ -153,12 +160,53 @@ try {
   await save('#render','AuraLume-grade',graded)
   assert.equal(posts.length,3)
   assert.equal(downloads.length,5,'A canceled render must never produce a download')
+
+  // Only an explicit monthly denial may display the trusted contact and UTC reset.
+  const contact=page.getByRole('link',{name:'Contact Auny for more time'})
+  const limited=async(code,reset,message)=>{
+    rejection={'x-auralume-error':code,'x-auralume-reset':reset,'retry-after':'60'}
+    const before=posts.length
+    await page.click('#render')
+    if(before===3){
+      // Changing an edit during an upload must not hide a monthly refusal.
+      await page.locator('#temperature').fill('20')
+      releaseDenial()
+    }
+    await status(message)
+    await connection(true)
+    assert.equal(posts.length,before+1)
+    assert.doesNotMatch(await page.innerText('#engineStatus'),/Untrusted/)
+  }
+  await page.setViewportSize({width:320,height:800})
+  await limited('monthly_limit','2032-01-01T00:00:00.000Z','January 1, 2032 at 00:00 UTC')
+  assert.match(await page.innerText('#engineStatus'),/shared 100 minutes/)
+  assert.match(await page.innerText('#engineStatus'),/Save PNG locally/)
+  assert.equal(await page.innerText('.contact-address'),'auny@aunysillyme.com')
+  assert.equal(await contact.getAttribute('href'),'mailto:auny@aunysillyme.com?subject=AuraColor%204K%20-%20More%20AuraLume%20time')
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.focus('#render')
+  await page.keyboard.press('Tab')
+  assert(await contact.evaluate(link=>document.activeElement===link))
+  await save('#save','AuraColor',warm)
+  assert.equal(posts.length,4,'Local export after a denial must not retry the upload')
+  await page.selectOption('#engineMode','classic')
+  assert(await contact.isHidden())
+  await page.selectOption('#engineMode','grade')
+  await limited('monthly_limit','invalid','first of next month')
+  await limited('busy','2032-01-01T00:00:00Z','AuraLume is busy')
+  assert(await contact.isHidden())
+  await limited('rate_limit','2032-01-01T00:00:00Z','Wait a minute')
+  assert(await contact.isHidden())
+  rejection=undefined
+  await save('#render','AuraLume-grade',graded)
+  assert.equal(posts.length,8)
+  assert.equal(downloads.length,7,'A rejected request must never produce a download')
   for(const r of network) {
     assert.equal(r.url(),endpoint)
     assert(['OPTIONS','POST'].includes(r.method()))
   }
   assert.deepEqual(errors,[])
-  console.log('Same-tab offline editing, explicit grade, cancellation and recovery passed.')
+  console.log('Same-tab offline editing, explicit grade, cancellation, limits and local recovery passed.')
 } finally {
   release()
   await browser.close()

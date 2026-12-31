@@ -37,6 +37,20 @@ Input limits are 16,000,000 pixels and 16,384 pixels per side. Enlargement requi
 
 A 960 × 96 input uses 368,640 bytes. A successful enlargement returns 3,840 × 384 pixels in 5,898,240 bytes. The browser checks the result, encodes the PNG and drops results if the edit changed. It blocks redirects and does not retry. Canceling stops the browser request. Bytes already transmitted may have reached the host.
 
+## Hosted usage limits
+
+The official AuraLume service shares 100 minutes per UTC calendar month across all website and downloaded editor users. Each accepted request counts elapsed processing and transfer time plus 30 seconds. A request must fit within the remaining time at its full timeout allowance. Shorter operations may still fit. Local editing and **Save PNG** use no service minutes.
+
+For HTTP 429, check `X-AuraLume-Error` before choosing a message.
+
+| Value | Meaning | User action |
+| --- | --- | --- |
+| `monthly_limit` | The remaining shared allowance cannot cover this request | Show the reset date, offer local export and let the user [contact Auny](mailto:auny@aunysillyme.com?subject=AuraColor%204K%20-%20More%20AuraLume%20time) about more time |
+| `busy` | Another image is processing | Try again shortly |
+| `rate_limit` | Too many requests in a short window | Wait a minute before trying again |
+
+The monthly response includes `X-AuraLume-Reset` as the next month's start in ISO 8601 UTC and `Retry-After` in seconds. Expose these headers and the error code to allowed browser origins. Never automatically retry an upload. Use a fixed contact link and keep photo data out of email. Independent hosts should set their own support destination.
+
 ## Optional progress stream
 
 The hosted endpoint can return `Content-Type: application/vnd.auralume.progress-v1` instead of an octet stream. Send the output dimensions in the same headers. Expose both headers to allowed cross-origin callers. Omit the content length for streamed responses.
@@ -55,4 +69,4 @@ Allow five minutes for grading and Classic. Neural jobs have a minimum of five m
 2. Serve `dist/AuraColor-4K-Community.html` and the render route on the same origin.
 3. For the development integration test, serve the page at `http://127.0.0.1:4179/` and run `npm run test:connected` from the editor checkout. The test uses a synthetic gradient.
 
-The interface does not grant service access. For an independent implementation, change the processor label in `src/connected.html`, status text and filenames in `src/editor.ts` the destination in `src/editor.ts`, and the About text and connection policy in `src/page.html` before building the editor. Update the integration test to expect the new label. Keep the v1 route unchanged for compatibility. A production host must provide access control, a privacy policy, resource limits, cancellation and appropriate transport security. Store no service credentials in the browser build.
+The interface does not grant service access. For an independent implementation, change the processor label in `src/connected.html`, status text and filenames in `src/editor.ts`, the destination in `src/editor.ts`, and the About text and connection policy in `src/page.html` before building the editor. Update the integration test to expect the new label. Keep the v1 route unchanged for compatibility. A production host must provide access control, a privacy policy, resource limits, cancellation and appropriate transport security. Store no service credentials in the browser build.

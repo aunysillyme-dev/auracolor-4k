@@ -14,6 +14,15 @@
   <p id="transfer">Send the full edited image to AuraLume only when you press Send. The filename and original metadata stay local.</p>
   <button type="button" id="render" aria-describedby="transfer">Send pixels &amp; save PNG</button>
   <button type="button" id="cancel" hidden>Cancel</button>
-  <p id="engineStatus" role="status" aria-live="polite"></p>
+  <p id="engineStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+  <template id="monthlyLimit">
+    <span class="monthly-limit">
+      <strong>AuraLume monthly limit</strong>
+      There isn’t enough time left for this image. The shared 100 minutes reset on <span class="reset-date">the first of next month</span> at 00:00 UTC.
+      <span class="local-option">You can still edit and use Save PNG locally.</span>
+      <a href="mailto:auny@aunysillyme.com?subject=AuraColor%204K%20-%20More%20AuraLume%20time">Contact Auny for more time</a>
+      <span class="contact-address">auny@aunysillyme.com</span>
+    </span>
+  </template>
   <button type="button" id="saveApp">Download editor for offline use</button>
 </section>
