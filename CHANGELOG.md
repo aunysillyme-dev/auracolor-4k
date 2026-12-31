@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.2] - 2026-12-31
+
+### Added
+
+- Request more AuraLume time by email or X direct message from the monthly limit notice. X opens in a new tab so your current edit stays open.
+
 ## [0.2.1] - 2026-12-31
 
 ### Changed

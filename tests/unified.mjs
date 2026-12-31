@@ -161,8 +161,10 @@ try {
   assert.equal(posts.length,3)
   assert.equal(downloads.length,5,'A canceled render must never produce a download')
 
-  // Only an explicit monthly denial may display the trusted contact and UTC reset.
-  const contact=page.getByRole('link',{name:'Contact Auny for more time'})
+  // Only an explicit monthly denial may display the trusted contacts and UTC reset.
+  const notice=page.locator('#engineStatus')
+  const email=notice.getByRole('link',{name:'Email Auny',exact:true})
+  const dm=notice.getByRole('link',{name:'DM Auny on X',exact:true})
   const limited=async(code,reset,message)=>{
     rejection={'x-auralume-error':code,'x-auralume-reset':reset,'retry-after':'60'}
     const before=posts.length
@@ -182,21 +184,27 @@ try {
   assert.match(await page.innerText('#engineStatus'),/shared 100 minutes/)
   assert.match(await page.innerText('#engineStatus'),/Save PNG locally/)
   assert.equal(await page.innerText('.contact-address'),'auny@aunysillyme.com')
-  assert.equal(await contact.getAttribute('href'),'mailto:auny@aunysillyme.com?subject=AuraColor%204K%20-%20More%20AuraLume%20time')
+  assert.equal(await notice.locator('a').count(),2)
+  assert.equal(await email.getAttribute('href'),'mailto:auny@aunysillyme.com?subject=AuraColor%204K%20-%20More%20AuraLume%20time')
+  assert.equal(await dm.getAttribute('href'),'https://x.com/messages/compose?recipient_id=153438388')
+  assert.equal(await dm.getAttribute('target'),'_blank')
+  assert.equal(await dm.getAttribute('rel'),'noopener noreferrer')
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await page.focus('#render')
-  await page.keyboard.press('Tab')
-  assert(await contact.evaluate(link=>document.activeElement===link))
+  for(const link of [email,dm]){
+    await page.keyboard.press('Tab')
+    assert(await link.evaluate(element=>document.activeElement===element))
+  }
   await save('#save','AuraColor',warm)
   assert.equal(posts.length,4,'Local export after a denial must not retry the upload')
   await page.selectOption('#engineMode','classic')
-  assert(await contact.isHidden())
+  assert.equal(await notice.locator('a').count(),0)
   await page.selectOption('#engineMode','grade')
   await limited('monthly_limit','invalid','first of next month')
   await limited('busy','2032-01-01T00:00:00Z','AuraLume is busy')
-  assert(await contact.isHidden())
+  assert.equal(await notice.locator('a').count(),0)
   await limited('rate_limit','2032-01-01T00:00:00Z','Wait a minute')
-  assert(await contact.isHidden())
+  assert.equal(await notice.locator('a').count(),0)
   rejection=undefined
   await save('#render','AuraLume-grade',graded)
   assert.equal(posts.length,8)

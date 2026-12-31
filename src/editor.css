@@ -86,7 +86,9 @@ pre{white-space:pre-wrap;font-size:.8rem}
 .monthly-limit{display:block;background:#29221f;color:var(--ink);border-left:3px solid var(--hot);border-radius:4px;padding:10px 12px;line-height:1.5}
 .monthly-limit strong{display:block;color:var(--hot);font-size:.91rem;margin-bottom:4px}
 .monthly-limit .local-option{display:block;margin-top:6px}
-.monthly-limit a{display:inline-block;color:var(--hot);font-weight:600;text-underline-offset:3px;padding:6px 0 3px}
+.monthly-limit .contact-prompt{display:block;margin-top:8px;font-weight:600}
+.monthly-limit .contact-options{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+.monthly-limit a{display:inline-flex;align-items:center;min-height:36px;color:var(--hot);font-weight:600;text-underline-offset:3px;padding:5px 0}
 .monthly-limit a:hover{color:var(--ink)}
 .monthly-limit .contact-address{display:block;user-select:all;color:var(--muted)}
 .engine #saveApp{min-height:38px;margin-top:6px;background:none;border-color:transparent;color:var(--muted);font-size:.83rem;font-weight:500;text-decoration:underline;text-underline-offset:3px}
