@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+<title>Stillwater, a color study at sunset</title>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#598091"/><stop offset=".36" stop-color="#ddbaa0"/><stop offset=".62" stop-color="#faa970"/><stop offset="1" stop-color="#f07748"/>
+  </linearGradient>
+  <linearGradient id="water" x2="0" y2="1">
+    <stop stop-color="#cf8a63"/><stop offset=".5" stop-color="#58736f"/><stop offset="1" stop-color="#263c43"/>
+  </linearGradient>
+  <linearGradient id="rock" x2=".3" y2="1"><stop stop-color="#826263"/><stop offset="1" stop-color="#293c43"/></linearGradient>
+  <g id="coast">
+    <path fill="#bc7763" d="M0 420L165 342 255 373 366 356 490 397 630 390 735 427 910 380 997 375 1165 316 1300 296 1440 246V631H0Z"/>
+    <path fill="#8d6260" d="M0 464L188 407 304 433 368 398 561 445 636 478 790 450 872 421 1005 417 1106 377 1237 373 1355 287 1440 309V631H0Z"/>
+    <path fill="url(#rock)" d="M0 285L148 309 235 359 396 457 471 472 614 515 765 524 820 548 993 469 1068 451 1164 397 1218 419 1325 353 1440 372V631H0Z"/>
+    <path fill="#314548" d="M0 408L201 421 342 509 466 515 657 572 831 584 943 558 1079 550 1225 490 1300 409 1440 382V631H0Z"/>
+    <path fill="#1e333b" d="M0 517L111 503 240 565 440 590 661 617 708 628H0Z M997 629L1121 601 1269 567 1440 488V634Z"/>
+  </g>
+  <path id="pine" d="M0 0L-6 18 -3 18 -12 32 -7 31 -18 49 -11 46 -24 67 -16 65 -31 85 -23 83 -35 99 -4 94 -4 120 4 120 4 94 36 99 21 83 28 85 14 63 22 66 9 46 17 48 5 30 12 33 3 18 7 19Z"/>
+  <path id="bird" d="M0 0Q10 -3 23 9Q40 -1 51 4Q31 4 23 15Q15 4 0 0"/>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="2" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H1440V960H0Z"/>
+<circle cx="812" cy="334" r="171" fill="#ffebba"/>
+<path fill="#fee0b4" opacity=".65" d="M0 249L265 237 375 242 763 258 0 256Z M939 320L1245 309 1440 273V316Z M0 298L477 282 622 296Z M887 203L1149 190 1353 208Z"/>
+<use href="#coast"/>
+<path fill="url(#water)" d="M0 630H1440V960H0Z"/>
+<use href="#coast" transform="translate(0 1082) scale(1 -.72)" opacity=".45"/>
+<path fill="#ffc47f" opacity=".83" d="M696 640H938L771 648H907L782 656 968 660 653 662 841 669 716 673 948 676 704 680 897 689H742L916 695 635 699 822 705 755 713 968 721 658 727 859 737H730L922 744 681 755 826 759 770 772 990 777 688 782 858 790 706 804 950 818 673 823 785 835 745 850 891 870 641 897 946 891 816 917 848 936 711 960H998L926 938 1013 907 969 884 1040 864 814 856 918 835 883 829 998 811 845 801 936 787 876 754 964 747 847 732 941 702 847 686 951 675 836 655Z"/>
+<g fill="#1f3035"><use href="#bird" x="462" y="220"/><use href="#bird" transform="translate(517 177) scale(.72)"/><use href="#bird" transform="translate(410 200) scale(.5)"/></g>
+<path fill="#171f25" d="M0 660L149 705 261 740 412 848 536 889 628 960H0Z M1440 670L1323 739 1208 812 1135 831 1048 922 926 960H1440Z"/>
+<g fill="#171f25">
+<use href="#pine" transform="translate(62 189) scale(4.9)"/><use href="#pine" transform="translate(203 417) scale(3.6)"/>
+<use href="#pine" transform="translate(307 533) scale(2.7)"/><use href="#pine" transform="translate(401 664) scale(1.9)"/>
+<use href="#pine" transform="translate(478 756) scale(1.35)"/><use href="#pine" transform="translate(545 823) scale(1.25)"/>
+<use href="#pine" transform="translate(1068 812) scale(1.3)"/><use href="#pine" transform="translate(1153 639) scale(2.3)"/>
+<use href="#pine" transform="translate(1293 432) scale(3.65)"/><use href="#pine" transform="translate(1425 289) scale(4.5)"/>
+</g>
+<path filter="url(#grain)" opacity=".15" d="M0 0H1440V960H0Z"/>
+</svg>

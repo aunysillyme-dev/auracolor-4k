@@ -1,0 +1,6 @@
+{
+  "name": "AuraColor 4K Community",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "remoteUser": "node",
+  "postCreateCommand": "npm ci --ignore-scripts"
+}

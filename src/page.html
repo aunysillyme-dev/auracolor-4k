@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>AuraColor 4K Community · Color corrector and image upscaler</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+  <div class="brand">AuraColor <sup>4K</sup> <small>Community</small></div>
+  <button id="info" aria-label="About this edition">About</button>
+  <input type="file" id="file" hidden accept="image/png,image/jpeg,image/webp">
+  <button id="open">+ Open image</button>
+</header>
+<main>
+  <section class="workspace" aria-label="Image preview">
+    <div class="row toolbar">
+      <div class="identity"><h1 id="name">Stillwater</h1><span id="dimensions"></span></div>
+      <div class="switch" aria-label="Preview" role="group">
+        <button data-view="original">Original</button><button data-view="wipe" aria-pressed="true">Wipe</button><button data-view="edited">Edited</button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="photo">
+        <canvas id="before" aria-label="Original image"></canvas>
+        <canvas id="after" aria-label="Corrected image"></canvas>
+        <div id="divider"><b aria-hidden="true">‹ ›</b></div>
+        <input type="range" min="0" max="100" value="48" id="split" aria-label="Before and after divider">
+      </div>
+    </div>
+    <div class="row under">
+      <span id="hint">Drag to compare</span>
+      <div class="values" aria-label="Sampled colors"><i id="swatch1"></i><output id="from"></output> → <i id="swatch2"></i><output id="to"></output></div>
+    </div>
+    <div class="row foot"><span>Drop or paste a JPG, PNG or WebP · Up to 16 MP</span><button id="sample">Load demo</button></div>
+    <p role="status" id="message" aria-live="polite"></p>
+  </section>
+  <aside aria-label="Edit">
+    <div class="row"><h2>Correction</h2><button id="reset">Reset</button></div>
+    <canvas id="hist" width="512" height="112" role="img" aria-label="Luminance histogram, original in gray and edited in peach"></canvas>
+    <div class="row key"><span>Shadows</span><span>Highlights</span></div>
+    <div id="controls"></div>
+    <div class="row"><h3>Set a reference</h3><button id="clear">Clear</button></div>
+    <div class="references"><button id="neutral" aria-pressed="false">Neutral</button><button id="black" aria-pressed="false">Black point</button></div>
+    <div id="references"></div>
+    <label class="row filter">Plugin <select id="plugin"><option value="">None</option></select></label>
+    <div class="row save"><label for="size">Output</label><select id="size"><option value="native">Original size</option><option value="4k">4K resize</option></select></div>
+    <button class="primary" id="save" disabled>Save PNG</button>
+    <div class="privacy">Processed in this tab · No upload</div>
+    <!-- CONNECTOR -->
+  </aside>
+</main>
+<img id="art" alt="" hidden src="data:image/svg+xml;base64,SAMPLE_ART">
+<dialog id="about">
+  <div class="row"><h2>AuraColor 4K Community</h2><button id="close">Close</button></div>
+  <p>Open a photo to replace the demo. Drag the divider, or use the arrow keys to move it. Point at the image to read the original and edited colors.</p>
+  <p>Choose Neutral and tap a gray or white area. Choose Black point and tap a deep shadow. Save before opening a different image or closing the tab.</p>
+  <p>4K resize uses browser interpolation and keeps the aspect ratio. It cannot recover missing detail. This edition runs independently of the separately licensed AuraLume engine.</p>
+  <details><summary>MIT license</summary><pre>LICENSE_TEXT</pre></details>
+</dialog>
+<script>/* SCRIPT */</script>
+</body>
+</html>
