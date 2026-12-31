@@ -1,5 +1,9 @@
 <section class="engine" aria-label="AuraLume">
-  <div class="row save"><label for="engineMode">AuraLume</label>
+  <div class="row engine-options">
+    <div class="engine-name">
+      <label for="engineMode">AuraLume</label>
+      <span id="connection" role="status">Not connected</span>
+    </div>
     <select id="engineMode">
       <option value="grade">Auto grade</option>
       <option value="classic">Grade + Classic 4K</option>
@@ -7,8 +11,9 @@
       <option value="quality">Grade + Quality 4K</option>
     </select>
   </div>
-  <p id="transfer">Send the full edited image to this host for processing. The filename and original metadata stay in your browser.</p>
-  <button id="render" aria-describedby="transfer">Send pixels &amp; save PNG</button>
-  <button id="cancel" hidden>Cancel</button>
+  <p id="transfer">Send the full edited image to AuraLume only when you press Send. The filename and original metadata stay local.</p>
+  <button type="button" id="render" aria-describedby="transfer">Send pixels &amp; save PNG</button>
+  <button type="button" id="cancel" hidden>Cancel</button>
   <p id="engineStatus" role="status" aria-live="polite"></p>
+  <button type="button" id="saveApp">Download editor for offline use</button>
 </section>

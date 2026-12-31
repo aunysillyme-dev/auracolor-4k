@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://auracolor.aunysillyme.com; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>AuraColor 4K Community · Color corrector and image upscaler</title>
 <style>/* STYLES */</style>
 </head>
@@ -48,7 +48,7 @@
     <label class="row filter">Plugin <select id="plugin"><option value="">None</option></select></label>
     <div class="row save"><label for="size">Output</label><select id="size"><option value="native">Original size</option><option value="4k">4K resize</option></select></div>
     <button class="primary" id="save" disabled>Save PNG</button>
-    <div class="privacy">Processed in this tab · No upload</div>
+    <div class="privacy">Save PNG stays in this tab · No upload</div>
     <!-- CONNECTOR -->
   </aside>
 </main>
@@ -57,7 +57,8 @@
   <div class="row"><h2>AuraColor 4K Community</h2><button id="close">Close</button></div>
   <p>Open a photo to replace the demo. Drag the divider, or use the arrow keys to move it. Point at the image to read the original and edited colors.</p>
   <p>Choose Neutral and tap a gray or white area. Choose Black point and tap a deep shadow. Save before opening a different image or closing the tab.</p>
-  <p>4K resize uses browser interpolation and keeps the aspect ratio. It cannot recover missing detail. This edition runs independently of the separately licensed AuraLume engine.</p>
+  <p>4K resize uses browser interpolation and keeps the aspect ratio. It cannot recover missing detail. Local corrections and Save PNG work offline. Download the editor to keep a copy.</p>
+  <p>AuraLume is a separately licensed service. Only <strong>Send pixels &amp; save PNG</strong> sends the edited pixels to <span id="destination"></span>. The service processes one photo in memory. Canceling stops the request but cannot recall pixels already sent. Reconstructed details may be inaccurate. Keep your original.</p>
   <details><summary>MIT license</summary><pre>LICENSE_TEXT</pre></details>
 </dialog>
 <script>/* SCRIPT */</script>

@@ -2,7 +2,9 @@
 
 > Edit color, compare pixels and resize photos to 4K offline. A browser image editor with a TypeScript plugin API.
 
-Install with Node.js 22.14+ and `npm ci --ignore-scripts && npm run build`. Open `dist/AuraColor-4K-Community.html`.
+Install with Node.js 22.14+ and `npm ci --ignore-scripts && npm run build`. Open `dist/AuraColor-4K-Community.html`. The optional `dist/sw.js` caches the app shell only on the official site.
+
+Editing and Save PNG work offline. Send pixels & save PNG submits the edited image for online rendering. Downloaded copies default to https://auracolor.aunysillyme.com and hosted copies use their own origin. The private engine and its weights stay outside Community.
 
 ## Docs
 
@@ -12,7 +14,7 @@ Install with Node.js 22.14+ and `npm ci --ignore-scripts && npm run build`. Open
 
 ## Reference
 
-- [Integrate an optional same-origin processor](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/docs/API.md)
+- [Integrate the optional v1 render service](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/docs/API.md)
 - [Understand the scope of licensing](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/NOTICE.md)
 - [Report a concern privately](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/SECURITY.md)
 

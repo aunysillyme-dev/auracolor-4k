@@ -1,0 +1,166 @@
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright-core'
+import {pathToFileURL} from 'node:url'
+import {resolve} from 'node:path'
+import {readFile, mkdtemp, rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+
+const editor=pathToFileURL(resolve('dist/AuraColor-4K-Community.html')).href
+const endpoint='https://auracolor.aunysillyme.com/api/auralume/v1/render'
+const mime='application/vnd.auralume.progress-v1'
+const filename='private-picture-742.png'
+const width=72,height=48
+const graded=[35,126,219,255]
+const response=Buffer.concat([Buffer.from([0,50,255]),Buffer.alloc(width*height*4,Buffer.from(graded))])
+const cors={
+  'access-control-allow-origin':'null',
+  'access-control-allow-methods':'POST, OPTIONS',
+  'access-control-allow-headers':'accept, content-type, x-width, x-height, x-mode',
+  'access-control-expose-headers':'x-width, x-height',
+}
+const tmp=await mkdtemp(resolve(tmpdir(),'auracolor-'))
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',chromiumSandbox:true})
+let release
+const held=new Promise(resolve=>{release=resolve})
+try {
+  const page=await browser.newPage({viewport:{width:1360,height:900},offline:true,acceptDownloads:true})
+  const context=page.context()
+  const errors=[],network=[],posts=[],downloads=[]
+  page.setDefaultTimeout(6000)
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('download',d=>downloads.push(d.suggestedFilename()))
+  context.on('request',r=>{if(!/^(file|data|blob):/.test(r.url())) network.push(r)})
+  // Handle all network traffic locally. Chromium can satisfy preflight inside Playwright.
+  await context.route('**/*',async route=>{
+    const request=route.request()
+    const url=request.url()
+    if(url===editor || /^(data|blob):/.test(url)) return route.continue()
+    if(url!==endpoint) return route.abort()
+    if(request.method()==='OPTIONS') return route.fulfill({status:204,headers:cors})
+    if(request.method()!=='POST') return route.abort()
+    posts.push(request)
+    if(posts.length===2) await held
+    return route.fulfill({
+      status:200,
+      headers:{...cors,'content-type':mime,'x-width':String(width),'x-height':String(height)},
+      body:response,
+    })
+  })
+
+  const status=message=>page.waitForFunction(
+    message=>document.querySelector('#engineStatus').textContent.includes(message),message)
+  const connection=async online=>{
+    const label=online?'Online':'Offline'
+    await page.waitForFunction(label=>document.querySelector('#connection').textContent===label,label)
+    assert.equal(await page.evaluate(()=>navigator.onLine),online)
+    assert.equal(await page.locator('#render').isEnabled(),online)
+    assert(await page.locator('#save').isEnabled())
+    assert.equal(page.url(),editor)
+  }
+  const save=async(button,prefix,rgb)=>{
+    const [download]=await Promise.all([page.waitForEvent('download'),page.click(button)])
+    assert.equal(download.suggestedFilename(),prefix+'-'+width+'x'+height+'.png')
+    const file=resolve(tmp,'export-'+downloads.length+'.png')
+    await download.saveAs(file)
+    const bytes=await readFile(file)
+    assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a')
+    assert.equal(bytes.readUInt32BE(16),width)
+    assert.equal(bytes.readUInt32BE(20),height)
+    const pixel=await page.evaluate(async url=>{
+      const img=new Image()
+      img.src=url
+      await img.decode()
+      const ctx=document.createElement('canvas').getContext('2d')
+      ctx.drawImage(img,0,0)
+      return [...ctx.getImageData(0,0,1,1).data]
+    },'data:image/png;base64,'+bytes.toString('base64'))
+    assert.deepEqual(pixel,rgb)
+  }
+
+  await page.goto(editor)
+  await page.waitForSelector('#save:enabled')
+  await connection(false)
+  assert(await page.locator('#saveApp').isHidden())
+  assert.match(await page.innerText('#transfer'),/auracolor\.aunysillyme\.com/)
+  const source=await page.evaluate(([w,h])=>{
+    const c=document.createElement('canvas')
+    c.width=w;c.height=h
+    const ctx=c.getContext('2d')
+    ctx.fillStyle='#646464'
+    ctx.fillRect(0,0,w,h)
+    return c.toDataURL().split(',')[1]
+  },[width,height])
+  await page.locator('#file').setInputFiles({name:filename,mimeType:'image/png',buffer:Buffer.from(source,'base64')})
+  await page.getByText(filename,{exact:true}).waitFor()
+  await page.locator('#temperature').fill('20')
+  const warm=[110,100,90,255]
+  await save('#save','AuraColor',warm)
+  await context.setOffline(false)
+  await connection(true)
+  await page.selectOption('#engineMode','grade')
+  await save('#save','AuraColor',warm)
+  assert.equal(network.length,0,'Opening, editing, reconnecting and local exports must stay local')
+
+  // Read each status update, including progress received in the same chunk as the frame.
+  const progress=await page.evaluateHandle(()=>{
+    const status=document.querySelector('#engineStatus')
+    const seen=[]
+    const observer=new MutationObserver(records=>{
+      for(const r of records) for(const node of r.addedNodes) seen.push(node.textContent)
+      if(status.textContent.includes('PNG ready')) {
+        observer.disconnect()
+      }
+    })
+    observer.observe(status,{childList:true})
+    return seen
+  })
+  await save('#render','AuraLume-grade',graded)
+  assert((await progress.jsonValue()).some(line=>line.includes('50%')))
+  await progress.dispose()
+  assert.equal(posts.length,1)
+  const headers=posts[0].headers()
+  assert.equal(headers.origin,'null')
+  assert.equal(headers.accept,mime)
+  assert.equal(headers['x-mode'],'grade')
+  assert.equal(headers['x-width'],String(width))
+  assert.equal(headers['x-height'],String(height))
+  assert.equal(headers['content-type'],'application/octet-stream')
+  assert(!JSON.stringify(headers).includes(filename))
+  assert.deepEqual(posts[0].postDataBuffer(),Buffer.alloc(width*height*4,Buffer.from(warm)))
+
+  // Keep the second response pending until the user's Cancel has taken effect.
+  await Promise.all([
+    page.waitForRequest(r=>r.method()==='POST' && r.url()===endpoint),
+    page.click('#render'),
+  ])
+  assert(await page.locator('#render').isDisabled())
+  assert(await page.locator('#engineMode').isDisabled())
+  await page.click('#cancel')
+  await status('Canceled.')
+  assert(await page.locator('#cancel').isHidden())
+  assert(await page.locator('#engineMode').isEnabled())
+  assert.equal(posts.length,2)
+  release()
+  await connection(true)
+  await context.setOffline(true)
+  await connection(false)
+  await status('Use Save PNG offline')
+  await page.locator('#temperature').fill('-20')
+  await save('#save','AuraColor',[90,100,110,255])
+  await context.setOffline(false)
+  await connection(true)
+  assert.equal(posts.length,2,'Reconnecting must never retry a canceled request')
+  await save('#render','AuraLume-grade',graded)
+  assert.equal(posts.length,3)
+  assert.equal(downloads.length,5,'A canceled render must never produce a download')
+  for(const r of network) {
+    assert.equal(r.url(),endpoint)
+    assert(['OPTIONS','POST'].includes(r.method()))
+  }
+  assert.deepEqual(errors,[])
+  console.log('Same-tab offline editing, explicit grade, cancellation and recovery passed.')
+} finally {
+  release()
+  await browser.close()
+  await rm(tmp,{recursive:true,force:true})
+}

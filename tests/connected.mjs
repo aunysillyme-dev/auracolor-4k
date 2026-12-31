@@ -11,7 +11,7 @@ const tmp=await mkdtemp(resolve(tmpdir(),'auracolor-'))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',chromiumSandbox:true})
 try {
   const page=await browser.newPage({viewport:{width:1360,height:900},acceptDownloads:true})
-  const errors=[],external=[],posts=[]
+  const errors=[],external=[],posts=[],frames=[]
   let interrupt=false,holdGrade=false,release
   const gate=new Promise(resolve=>{release=resolve})
   page.setDefaultTimeout(6000)
@@ -25,6 +25,11 @@ try {
     }
     if(interrupt && r.url()===endpoint && r.method()==='POST') return route.abort('failed')
     if(holdGrade && r.url()===endpoint && r.method()==='POST') await gate
+    if(r.url()===endpoint && r.method()==='POST'){
+      const response=await route.fetch({timeout:60000})
+      frames.push(await response.body())
+      return route.fulfill({response})
+    }
     return route.continue()
   })
 
@@ -133,7 +138,7 @@ try {
     assert.equal(headers['content-type'],'application/octet-stream')
     assert.equal(headers['x-width'],String(w))
     assert.equal(headers['x-height'],String(h))
-    const output=await response.body()
+    const output=frames[count]
     assert.equal(output.length,w*h*4)
     const bytes=await png(download,mode,w,h)
     if(mode==='grade') {

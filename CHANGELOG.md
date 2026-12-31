@@ -1,10 +1,20 @@
 # Changelog
 
-## Unreleased
+## [0.2.0] - 2026-12-31
+
+### Added
+
+- One Community file for offline edits, local PNG export and opt-in online processing. Opening the file, selecting a photo and changing controls send no photos.
+- Download the same file from the website. On the official origin, supported browsers cache the app shell for offline reloads.
+- Stream progress during long renders. Keep local export usable after a failure, cancellation or network interruption.
+
+### Changed
+
+- `npm run build` replaces the former pair of builds. The companion `sw.js` supports website caching. The HTML file works on its own.
 
 ### Fixed
 
-- The optional connected client allows more time for large neural renders and keeps the Cancel action available. The standalone editor keeps the same offline behavior.
+- The editor allows more time for large neural renders and keeps the Cancel action available. The standalone editor keeps the same offline behavior.
 
 ## [0.1.0] - 2026-12-31
 
