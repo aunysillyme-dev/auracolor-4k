@@ -1,0 +1,23 @@
+# AuraColor 4K
+
+> Edit color, compare pixels and resize photos to 4K offline. A browser image editor with a TypeScript plugin API.
+
+Install with Node.js 22.14+ and `npm ci --ignore-scripts && npm run build`. Open `dist/AuraColor-4K-Community.html`.
+
+## Docs
+
+- [Start using AuraColor 4K](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/README.md)
+- [Check requirements and resource budgets](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/docs/BUILD.md)
+- [Follow repository instructions](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/AGENTS.md)
+
+## Reference
+
+- [Integrate an optional same-origin processor](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/docs/API.md)
+- [Understand the scope of licensing](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/NOTICE.md)
+- [Report a concern privately](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/SECURITY.md)
+
+## Optional
+
+- [Run tests and submit changes](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/CONTRIBUTING.md)
+- [Read the contributor agreement](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/CLA.md)
+- [Verify a release](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/RELEASING.md)

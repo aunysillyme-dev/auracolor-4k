@@ -1,0 +1,54 @@
+name: Bug report
+description: Show a reproducible editing or export problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security or privacy issue, [report it privately](https://github.com/aunysillyme-dev/.github/security/advisories/new).
+        Use the Stillwater demo or synthetic pixels. Omit private photos, paths and credentials.
+  - type: dropdown
+    id: build
+    attributes:
+      label: Build
+      options:
+        - Community
+        - Connected
+        - Unsure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: Use the release number or a short commit hash if known.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser version, operating system and device
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: Include the format, dimensions, settings and exact sequence of actions.
+      placeholder: |
+        1. Load the demo.
+        2. Select Monochrome.
+        3. Choose Original size and save a PNG.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include any error message after removing sensitive information.
+    validations:
+      required: true
