@@ -73,9 +73,15 @@ pre{white-space:pre-wrap;font-size:.8rem}
   .under{padding-block:6px}
 }
 @media(max-width:450px){.toolbar .identity,.switch{width:100%}.switch button{flex:1}#stage{height:min(80vw,45svh)}.under{gap:6px}.foot button{padding:0}.brand{font-size:1.13rem}#info{padding-inline:5px}}
+.engine{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.engine-options{flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.engine-name{display:grid;justify-items:start;gap:3px;font-size:.92rem;font-weight:600}
+.engine #connection{font-size:.75rem;font-weight:500;line-height:1.35;padding:2px 7px;border-radius:5px;background:#303135;color:#e1e1e4}
+.engine select{flex:1 1 158px;padding-inline:9px;min-width:0;max-width:100%;text-overflow:ellipsis}
 .engine p{color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}
-.engine button{margin:10px 0;width:100%}
+.engine button{margin-top:10px;width:100%;min-height:42px}
 .engine #render{border-color:#ad725a;color:#ffd8bd;font-weight:600}
-.engine #cancel{margin-top:0}
-.engine select{min-width:0;max-width:69%;text-overflow:ellipsis}
-.engine #engineStatus{color:var(--hot)}
+.engine #render:enabled:hover{background:#36271f;border-color:var(--hot)}
+.engine #engineStatus:not(:empty){color:var(--hot);margin-top:8px}
+.engine #saveApp{min-height:38px;margin-top:6px;background:none;border-color:transparent;color:var(--muted);font-size:.83rem;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.engine #saveApp:hover{color:var(--ink)}

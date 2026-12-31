@@ -1,6 +1,6 @@
 # Releasing AuraColor 4K Community
 
-A release contains one standalone HTML file. Build it from a reviewed commit in a clean checkout. Auny decides whether and where it ships.
+One build produces `dist/AuraColor-4K-Community.html` and `dist/sw.js`. The HTML works by itself. The official website also uses the service worker for offline reloads. Build from a reviewed commit in a clean checkout. Auny decides whether and where it ships.
 
 ## Verify the candidate
 
@@ -13,17 +13,24 @@ npm test
 npm run test:browser
 ```
 
-3. Review page size, startup time and idle heap against the [build plan](docs/BUILD.md). Confirm the browser run opens Community from disk, makes no external requests and downloads PNGs with the expected pixel values, transparency and dimensions.
+3. Review page size, startup time and idle heap against the [build plan](docs/BUILD.md). Confirm the browser run opens Community from disk without network access and downloads PNGs with the expected pixel values, transparency and dimensions.
 4. Disconnect the network and open `dist/AuraColor-4K-Community.html` directly. Try the divider with the arrow keys, change a slider and reset. Check **About** for the license. Verify the page offers local export without a service.
-5. Inspect the candidate for credentials, private engine assets and external dependencies. Resolve failures before distribution. Record a SHA-256 digest for the exact file you tested.
+5. Select **Download editor for offline use**. Reopen the downloaded copy without a connection and verify that you can edit and save the demo.
+6. Start the local development service with the built HTML. Run `npm run test:connected` from this checkout. Verify that a failed render leaves local export usable. Use synthetic data for all submission checks.
+7. Verify the [v1 destination](docs/API.md) for both contexts. The downloaded file defaults to `https://auracolor.aunysillyme.com`. A hosted copy sends to its own origin. Confirm there is no automatic pixel transfer.
+8. Inspect both files for credentials, private engine assets and external dependencies. Resolve failures before distribution. Record the SHA-256 digests.
 
 ```sh
-shasum -a 256 dist/AuraColor-4K-Community.html
+shasum -a 256 dist/AuraColor-4K-Community.html dist/sw.js
 ```
 
 ## Distribute an approved build
 
-Tag the reviewed commit with the approved version. Attach only `dist/AuraColor-4K-Community.html`. Include the digest, test results, changes and known limits in the release notes. Download the attachment, verify the digest and reopen it offline. The connected build stays separate. This process has no npm publication, visibility change or site deployment.
+1. Tag the reviewed commit with the approved version.
+2. Attach `dist/AuraColor-4K-Community.html` for users to download. Provide its digest, test results, changes and known limits.
+3. Download the attachment, verify its digest and reopen it offline.
+
+Website deployment, npm publication and visibility changes are separate decisions. For an approved website deployment, serve the same HTML with the matching `sw.js`. On `https://auracolor.aunysillyme.com`, check a first online visit and an offline reload in a supported browser. Confirm that the service worker caches only the app shell and that independent origins skip registration.
 
 ## Recover from a bad build
 

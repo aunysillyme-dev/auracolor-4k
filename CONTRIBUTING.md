@@ -13,20 +13,23 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-Open `dist/AuraColor-4K-Community.html` directly in your browser. Move the divider and use **Save PNG**. This file should work with the network disconnected.
+Open `dist/AuraColor-4K-Community.html` directly in your browser. Move the divider and use **Save PNG**. The same file works offline. The build also produces `dist/sw.js` for browsers that support offline reloads on the official site.
 
 ## Make a change
 
 1. Start a branch from `main`. Describe one behavior you want to change.
 2. Edit `src/` and add a test under `tests/`. For a color change, include the input RGBA bytes and the expected output. For a control, include a keyboard check.
-3. Run `npm test`. This builds both variants and runs the automated checks. Then run `npm run test:browser` as a regular user with sandboxed Chromium. Set `CHROMIUM` to the executable path if it differs from `/usr/bin/chromium`.
+3. Run `npm test`. This builds the editor and runs the automated checks. Then run `npm run test:browser` as a regular user with sandboxed Chromium. Set `CHROMIUM` to the executable path if it differs from `/usr/bin/chromium`.
 4. Check the [build budgets](docs/BUILD.md). Keep generated HTML, local previews and build folders out of the pull request.
 
-## Respect the two builds
+## Keep local and online processing separate
 
 Community uses browser APIs and has zero runtime packages. Plugins are trusted source compiled into the page. Keep them synchronous and preserve transparency. The Monochrome plugin in [src/core.ts](src/core.ts) shows the interface.
 
-`npm run build:connected` produces a separate client for hosts that provide an authorized same-origin service. Test that interface with synthetic data and a mock response. Make any pixel transfer explicit and user initiated. A failed request must leave local editing and export usable. Keep proprietary code, parameters, weights and service credentials out of this repository.
+- Opening a file, editing and **Save PNG** must work offline. Keep photos out of persistent storage. Only `https://auracolor.aunysillyme.com` registers the service worker to cache the app shell.
+- **Send pixels & save PNG** explicitly sends one edited frame. A hosted editor uses its own origin. The downloaded file defaults to `https://auracolor.aunysillyme.com`. You can change that destination in source before building.
+- Exercise the [v1 interface](docs/API.md) with synthetic data and a mock response. For integration testing, start the local development service with the built HTML and run `npm run test:connected` from this checkout. A failed request must leave local editing and export usable.
+- Keep proprietary engine code, parameters, weights and service credentials out of this repository.
 
 ## Open a pull request
 

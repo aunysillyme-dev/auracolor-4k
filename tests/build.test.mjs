@@ -5,9 +5,10 @@ import assert from 'node:assert/strict'
 
 const read=name=>readFileSync(name,'utf8')
 const offline=read('dist/AuraColor-4K-Community.html')
-const connected=read('dist/AuraColor-4K-Connected.html')
-test('small single files include the exact approved script and MIT notice',()=>{
-  for(const page of [offline,connected]){
+
+test('the unified HTML includes the approved script and MIT notice',()=>{
+  const page=offline
+  {
     assert(Buffer.byteLength(page)<=256*1024)
     const scripts=[...page.matchAll(/<script>([\s\S]+?)<\/script>/g)]
     assert.equal(scripts.length,1)
@@ -21,10 +22,14 @@ test('small single files include the exact approved script and MIT notice',()=>{
     assert(!/\.(?:bin|pt|pth|safetensors|wasm|onnx|npz)$/i.test(name))
   }
 })
-test('only the connected variant exposes a same-origin render',()=>{
-  assert.match(offline,/connect-src 'none'/)
-  assert.doesNotMatch(offline,/fetch\(|XMLHttpRequest|WebSocket|sendBeacon|\/api\/|id="render"/)
-  assert.match(connected,/connect-src 'self'/)
-  assert.match(connected,/\/api\/auralume\/v1\/render/)
-  assert.match(connected,/Send the full edited image/)
+test('one editor includes explicit opt-in, cacheable shell and no private assets',()=>{
+  assert.match(offline,/connect-src 'self' https:\/\/auracolor\.aunysillyme\.com;/)
+  assert.match(offline,/\/api\/auralume\/v1\/render/)
+  assert.match(offline,/Send the full edited image/)
+  assert.match(offline,/id="saveApp"/)
+  assert.doesNotMatch(offline,/WebSocket|sendBeacon|XMLHttpRequest|InferenceSession/)
+  const sw=read('dist/sw.js')
+  assert(!sw.includes('SHELL_VERSION'))
+  assert(sw.includes(createHash('sha256').update(offline).digest('hex').slice(0,16)))
+  assert(sw.includes("url.pathname!=='/'"))
 })

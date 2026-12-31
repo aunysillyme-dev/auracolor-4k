@@ -8,12 +8,13 @@ body:
         For a security or privacy issue, [report it privately](https://github.com/aunysillyme-dev/.github/security/advisories/new).
         Use the Stillwater demo or synthetic pixels. Omit private photos, paths and credentials.
   - type: dropdown
-    id: build
+    id: context
     attributes:
-      label: Build
+      label: Where did you open the editor?
       options:
-        - Community
-        - Connected
+        - Downloaded HTML file
+        - auracolor.aunysillyme.com
+        - Another website or local development server
         - Unsure
     validations:
       required: true
@@ -32,7 +33,7 @@ body:
     id: steps
     attributes:
       label: Steps
-      description: Include the format, dimensions, settings and exact sequence of actions.
+      description: Include the format, dimensions, settings and exact sequence of actions. Mention whether you were online and which save button you used.
       placeholder: |
         1. Load the demo.
         2. Select Monochrome.

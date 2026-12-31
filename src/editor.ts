@@ -1,4 +1,5 @@
-import {renderBudget} from './budget.js'
+import {receiveFrame} from './transport.js'
+import {renderBudget,transferBudget} from './budget.js'
 import {correct, defaults, hex, histogram, plugins, runPlugins, size4k, type Adjustments} from './core.js'
 
 const el = <T extends HTMLElement = HTMLElement>(id:string) => document.getElementById(id) as T
@@ -280,18 +281,69 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
   setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 
-declare const CONNECTED:boolean
-if (CONNECTED) {
+{
+  const fileCopy=location.protocol==='file:'
+  const official='https://auracolor.aunysillyme.com'
+  const origin=fileCopy?official:location.origin
+  const destination=new URL('/api/auralume/v1/render',origin)
+  el('destination').textContent=destination.host
+  const offlineCopy=el<HTMLButtonElement>('saveApp')
+  offlineCopy.hidden=fileCopy
+  offlineCopy.onclick=()=>{
+    const link=document.createElement('a')
+    link.href=location.href
+    link.download='AuraColor-4K-Community.html'
+    link.click()
+  }
+  // Only the official HTTPS host installs a cache. The single file needs no service worker.
+  if(location.origin===official && 'serviceWorker' in navigator){
+    void navigator.serviceWorker.register('/sw.js').catch(error=>{
+      console.warn(error)
+      offlineCopy.textContent='Download a copy to work offline'
+    })
+  }
+  el('transfer').textContent='Send the full edited image to '+destination.host+' for processing in memory. The filename and original metadata stay local.'
   const mode=el<HTMLSelectElement>('engineMode')
   const send=el<HTMLButtonElement>('render')
   const cancel=el<HTMLButtonElement>('cancel')
   const status=el('engineStatus')
   mode.onchange=()=>{status.textContent=''}
   let active:AbortController|undefined
+  const connection=el('connection')
+  let available=true
+  let generation=0
+  function syncConnection(){
+    const check=++generation
+    connection.textContent=navigator.onLine?'Online':'Offline'
+    send.disabled=!!active || !navigator.onLine
+    available=true
+    if(!navigator.onLine){
+      active?.abort('offline')
+      status.textContent='Use Save PNG offline. Reconnect for AuraLume.'
+    } else if(!active){
+      status.textContent=''
+      if(location.origin===official){
+        send.disabled=true
+        connection.textContent='Checking'
+        void fetch('/availability.json',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(8000)})
+          .then(async response=>response.ok && (await response.json()).available===true)
+          .catch(()=>false).then(ready=>{
+            if(check!==generation)return
+            available=ready
+            connection.textContent=ready?'Online':'Not connected'
+            send.disabled=!ready || !!active
+            if(!ready)status.textContent='AuraLume is unavailable. You can still edit and save locally.'
+          })
+      }
+    }
+  }
+  window.addEventListener('offline',syncConnection)
+  window.addEventListener('online',syncConnection)
+  syncConnection()
   cancel.onclick=()=>active?.abort()
   send.onclick=async()=>{
     if(frame) paint()
-    if(!adjusted || active)return
+    if(!adjusted || active || !navigator.onLine || !available)return
     const {width:w,height:h,data}=adjusted
     const choice=mode.value
     const longest=Math.max(w,h)
@@ -315,25 +367,25 @@ if (CONNECTED) {
     send.disabled=mode.disabled=true
     cancel.hidden=false
     status.textContent='Processing this edit with AuraLume…'+(choice==='quality'?' Large photos can take several minutes.':'')
-    const timeout=setTimeout(()=>controller.abort('timeout'),renderBudget(w,h,choice)+60_000)
+    const timeout=setTimeout(()=>controller.abort('timeout'),renderBudget(w,h,choice)+transferBudget(w,h,choice)+15_000)
     const out=document.createElement('canvas')
+    let reached=false
     try {
-      const response=await fetch('/api/auralume/v1/render',{
-        method:'POST',mode:'same-origin',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',
+      const response=await fetch(destination,{
+        method:'POST',mode:fileCopy?'cors':'same-origin',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',
         signal:controller.signal,
-        headers:{'Content-Type':'application/octet-stream','X-Width':String(w),'X-Height':String(h),'X-Mode':choice},
+        headers:{'Accept':'application/vnd.auralume.progress-v1','Content-Type':'application/octet-stream','X-Width':String(w),'X-Height':String(h),'X-Mode':choice},
         body:data
       })
+      reached=true
+      connection.textContent='Online'
       if(!response.ok) {
         const reason=response.headers.get('content-type')?.startsWith('text/plain') ? await response.text() : ''
         throw Error('HTTP '+response.status+' '+reason)
       }
-      const expected=4*width*height
-      if(response.headers.get('content-type')!=='application/octet-stream' ||
-        Number(response.headers.get('x-width'))!==width || Number(response.headers.get('x-height'))!==height ||
-        Number(response.headers.get('content-length'))!==expected) throw Error('Unexpected response format.')
-      const pixels=new Uint8ClampedArray(await response.arrayBuffer())
-      if(pixels.length!==expected)throw Error('Incomplete image.')
+      const pixels=await receiveFrame(response,width,height,percent=>{
+        status.textContent=percent?'Rendering with AuraLume · '+percent+'%':'Processing this edit with AuraLume…'
+      })
       out.width=width
       out.height=height
       context(out).putImageData(new ImageData(pixels,width,height),0,0)
@@ -344,19 +396,22 @@ if (CONNECTED) {
         status.textContent='Your edit changed. Send again to export the current version.'
         return
       }
+      connection.textContent='Online'
       download(blob,'AuraLume-'+choice,width,height)
       status.textContent='AuraLume PNG ready · '+width+' × '+height
     } catch(error) {
-      if(controller.signal.aborted) status.textContent=controller.signal.reason==='timeout'?'Timed out. Try Fast or Classic.':'Canceled.'
+      if(controller.signal.aborted) status.textContent=controller.signal.reason==='offline'?'Offline. Local export is still available.':controller.signal.reason==='timeout'?'Timed out. Try Fast or Classic.':'Canceled.'
       else {
         console.error(error)
+        if(!reached)connection.textContent='Not connected'
         status.textContent='AuraLume failed. '+(error instanceof Error?error.message:String(error))+' Local export is still available.'
       }
     } finally {
       clearTimeout(timeout)
       active=undefined
       cancel.hidden=true
-      send.disabled=mode.disabled=false
+      mode.disabled=false
+      send.disabled=!navigator.onLine || !available
       out.width=out.height=1
     }
   }

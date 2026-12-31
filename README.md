@@ -6,7 +6,7 @@
 
 **Correct a color cast, compare the change and save a full-resolution or 4K PNG in your browser.**
 
-Community is a single HTML file. You can open it on a plane, edit a photo and export it without creating an account. No photo leaves the tab.
+Community works online and offline in one HTML file. Editing and **Save PNG** run in your browser. When you’re online, you can choose **Send pixels & save PNG** to send the full edited image to AuraLume for processing.
 
 ```sh
 npm ci --ignore-scripts && npm run build
@@ -18,7 +18,8 @@ npm ci --ignore-scripts && npm run build
 | Bring back the dark end of a washed-out image | Choose **Black point** and tap a deep shadow |
 | Find out how much a color changed | Point at a pixel and compare its two hex values |
 | Check the edit at a glance | Drag **Wipe** or switch between **Original** and **Edited** |
-| Make a larger copy | Choose **4K resize** and **Save PNG** |
+| Make a larger copy on your device | Choose **4K resize** and **Save PNG** |
+| Request automatic grading online | Choose **Auto grade** in AuraLume and **Send pixels & save PNG** |
 
 ![](docs/readme/divider.svg)
 
@@ -34,7 +35,7 @@ npm ci --ignore-scripts && npm run build
 6. Save your edit before replacing the image or closing the tab.
 
 > [!TIP]
-> Copy the finished HTML file to another computer. That computer needs only a browser.
+> Choose **Download editor for offline use** to keep a copy of the editor. Save your image separately with **Save PNG**.
 
 ![](docs/readme/divider.svg)
 
@@ -84,22 +85,34 @@ See the [worked plugin example](docs/PLUGINS.md). Only compile source you trust.
 
 ## <picture><source media="(prefers-color-scheme: light)" srcset="docs/readme/section-05-light.svg"><img src="docs/readme/section-05.svg" alt="05 / Editions" width="550" height="40"></picture>
 
-| Capability | Community | Connected |
+The same HTML file runs from disk and on a website. In either case, you can make adjustments, run plugins, resize to 4K and save a PNG locally.
+
+| Where you open the editor | How to work offline | Where an optional render goes |
 | --- | --- | --- |
-| Local corrections, plugins and PNG export | Yes | Yes |
-| Standard 4K resize in the browser | Yes | Yes |
-| Send an edit to a compatible host | No | Explicit user action |
-| Private engine code, weights or service access included | No | No |
+| Downloaded HTML file | Open the file in a browser | `https://auracolor.aunysillyme.com` by default |
+| `https://auracolor.aunysillyme.com` | Reopen the page after the browser has cached it, or download the HTML | The same site |
+| Independent website | Download the HTML | That site's own compatible service |
+
+On the official site, supported browsers cache the editor after the first online visit. Photos stay out of that cache. Keep the downloaded HTML file for reliable offline use.
+
+**To request an online render**
+
+1. Check that the editor shows an available connection.
+2. Choose **Auto grade** or a grading and 4K mode.
+3. Review the destination and privacy terms before sending a sensitive photo.
+4. Choose **Send pixels & save PNG** to submit your full edited image. The filename and original metadata stay on your device.
+
+Service availability and usage limits apply. If the service is unavailable, use **Save PNG** for local export.
 
 ```mermaid
 flowchart LR
   Photo --> Editor
   Editor -->|Save PNG| Local[Browser export]
-  Editor -->|Connected only, user chooses Send| Service[Same-origin processor]
+  Editor -->|User chooses Send| Service[Online processor]
   Service -->|Rendered pixels| PNG[Browser encodes PNG]
 ```
 
-Build the optional client with `npm run build:connected`. A host can implement the [render interface](docs/API.md). AuraLume is Auny LLC's proprietary implementation. Read the [licensing and privacy notes](NOTICE.md) before integrating a service.
+Independent hosts must provide their own [v1 render interface](docs/API.md) on the same origin. Developers can change the downloaded file’s default destination in the source before building. Auny LLC’s proprietary AuraLume engine and its weights stay outside Community. See [licensing and privacy](NOTICE.md).
 
 ![](docs/readme/divider.svg)
 
@@ -113,12 +126,13 @@ Yes. Open the standalone HTML file and edit offline.
 
 ### Does 4K resize run a neural model?
 
-Community uses browser interpolation. A separately connected processor can supply neural enlargement.
+- **4K resize** uses browser interpolation.
+- **Grade + Fast 4K** and **Grade + Quality 4K** use an online neural processor when available.
 
 ### Does choosing an image upload it?
 
-- Community has network connections disabled.
-- Connected sends the edited pixels only when you press **Send pixels & save PNG**.
+- Opening, editing and choosing **Save PNG** keep the photo on your device.
+- Only **Send pixels & save PNG** sends the edited pixels to a service.
 
 ### Can I keep editing after a failed render?
 
@@ -129,8 +143,7 @@ Yes. The same local controls and **Save PNG** are available.
 1. Save any edits you want to keep.
 2. Close the tab.
 3. Delete the HTML file. Developers can also remove the checkout after saving their work.
-
-There is no background process or application database to remove.
+4. If you used the official site, clear its site data in the browser to remove the cached editor.
 
 ![](docs/readme/divider.svg)
 
