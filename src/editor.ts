@@ -284,7 +284,7 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
 
 {
   const fileCopy=location.protocol==='file:'
-  const official='https://auracolor.aunysillyme.com'
+  const official='https://auracolor.aunysillyme.dev'
   const origin=fileCopy?official:location.origin
   const destination=new URL('/api/auralume/v1/render',origin)
   el('destination').textContent=destination.host

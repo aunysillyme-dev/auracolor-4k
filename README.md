@@ -6,6 +6,10 @@
 
 **Correct a color cast, compare the change and save a full-resolution or 4K PNG in your browser.**
 
+[Open AuraColor 4K](https://auracolor.aunysillyme.dev/) · [Open Community and download it for offline use](https://auracolor.aunysillyme.dev/community/)
+
+Choose **Download editor for offline use** in Community. If you downloaded a GitHub pre-release through v0.2.2, get a fresh copy from Community to use online renders. Older copies still edit and export locally.
+
 Community works online and offline in one HTML file. Editing and **Save PNG** run in your browser. When you’re online, you can choose **Send pixels & save PNG** to send the full edited image to AuraLume for processing.
 
 ```sh
@@ -89,8 +93,8 @@ The same HTML file runs from disk and on a website. In either case, you can make
 
 | Where you open the editor | How to work offline | Where an optional render goes |
 | --- | --- | --- |
-| Downloaded HTML file | Open the file in a browser | `https://auracolor.aunysillyme.com` by default |
-| `https://auracolor.aunysillyme.com` | Reopen the page after the browser has cached it, or download the HTML | The same site |
+| Downloaded HTML file | Open the file in a browser | `https://auracolor.aunysillyme.dev` by default |
+| [Hosted Community editor](https://auracolor.aunysillyme.dev/community/) | Reopen the page after the browser has cached it, or download the HTML | The same site |
 | Independent website | Download the HTML | That site's own compatible service |
 
 On the official site, supported browsers cache the editor after the first online visit. Photos stay out of that cache. Keep the downloaded HTML file for reliable offline use.

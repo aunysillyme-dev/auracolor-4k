@@ -26,8 +26,8 @@ Open `dist/AuraColor-4K-Community.html` directly in your browser. Move the divid
 
 Community uses browser APIs and has zero runtime packages. Plugins are trusted source compiled into the page. Keep them synchronous and preserve transparency. The Monochrome plugin in [src/core.ts](src/core.ts) shows the interface.
 
-- Opening a file, editing and **Save PNG** must work offline. Keep photos out of persistent storage. Only `https://auracolor.aunysillyme.com` registers the service worker to cache the app shell.
-- **Send pixels & save PNG** explicitly sends one edited frame. A hosted editor uses its own origin. The downloaded file defaults to `https://auracolor.aunysillyme.com`. You can change that destination in source before building.
+- Opening a file, editing and **Save PNG** must work offline. Keep photos out of persistent storage. Only `https://auracolor.aunysillyme.dev` registers the service worker to cache the app shell.
+- **Send pixels & save PNG** explicitly sends one edited frame. A hosted editor uses its own origin. The downloaded file defaults to `https://auracolor.aunysillyme.dev`. You can change that destination in source before building.
 - Exercise the [v1 interface](docs/API.md) with synthetic data and a mock response. For integration testing, start the local development service with the built HTML and run `npm run test:connected` from this checkout. A failed request must leave local editing and export usable.
 - Keep proprietary engine code, parameters, weights and service credentials out of this repository.
 

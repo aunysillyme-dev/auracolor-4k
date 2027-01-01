@@ -4,7 +4,7 @@
 
 Install with Node.js 22.14+ and `npm ci --ignore-scripts && npm run build`. Open `dist/AuraColor-4K-Community.html`. The optional `dist/sw.js` caches the app shell only on the official site.
 
-Editing and Save PNG work offline. Send pixels & save PNG submits the edited image for online rendering. Downloaded copies default to https://auracolor.aunysillyme.com and hosted copies use their own origin. The private engine and its weights stay outside Community.
+Editing and Save PNG work offline. Send pixels & save PNG submits the edited image for online rendering. Downloaded copies default to https://auracolor.aunysillyme.dev and hosted copies use their own origin. The private engine and its weights stay outside Community.
 
 ## Docs
 

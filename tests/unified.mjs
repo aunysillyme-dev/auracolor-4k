@@ -6,7 +6,7 @@ import {readFile, mkdtemp, rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 
 const editor=pathToFileURL(resolve('dist/AuraColor-4K-Community.html')).href
-const endpoint='https://auracolor.aunysillyme.com/api/auralume/v1/render'
+const endpoint='https://auracolor.aunysillyme.dev/api/auralume/v1/render'
 const mime='application/vnd.auralume.progress-v1'
 const filename='private-picture-742.png'
 const width=72,height=48
@@ -88,7 +88,7 @@ try {
   await page.waitForSelector('#save:enabled')
   await connection(false)
   assert(await page.locator('#saveApp').isHidden())
-  assert.match(await page.innerText('#transfer'),/auracolor\.aunysillyme\.com/)
+  assert.match(await page.innerText('#transfer'),/auracolor\.aunysillyme\.dev/)
   const source=await page.evaluate(([w,h])=>{
     const c=document.createElement('canvas')
     c.width=w;c.height=h
