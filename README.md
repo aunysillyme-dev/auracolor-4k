@@ -8,7 +8,7 @@
 
 [Open AuraColor 4K](https://auracolor.aunysillyme.dev/) · [Open Community and download it for offline use](https://auracolor.aunysillyme.dev/community/)
 
-Choose **Download editor for offline use** in Community. If you have v0.2.2 or earlier, download a fresh copy for online renders. Older copies still edit and export locally.
+Choose **Download editor for offline use** in Community. If you downloaded a GitHub pre-release through v0.2.2, get a fresh copy from Community to use online renders. Older copies still edit and export locally.
 
 Community works online and offline in one HTML file. Editing and **Save PNG** run in your browser. When you’re online, you can choose **Send pixels & save PNG** to send the full edited image to AuraLume for processing.
 
