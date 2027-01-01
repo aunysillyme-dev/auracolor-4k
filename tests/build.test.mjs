@@ -23,7 +23,7 @@ test('the unified HTML includes the approved script and MIT notice',()=>{
   }
 })
 test('one editor includes explicit opt-in, cacheable shell and no private assets',()=>{
-  assert.match(offline,/connect-src 'self' https:\/\/auracolor\.aunysillyme\.com;/)
+  assert.match(offline,/connect-src 'self' https:\/\/auracolor\.aunysillyme\.dev;/)
   assert.match(offline,/\/api\/auralume\/v1\/render/)
   assert.match(offline,/Send the full edited image/)
   assert.match(offline,/id="saveApp"/)

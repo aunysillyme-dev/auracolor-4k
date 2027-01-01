@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Use `https://auracolor.aunysillyme.dev` for the official site and for opt-in renders from newly downloaded copies. Older downloads still work offline. Download a fresh copy from [Community](https://auracolor.aunysillyme.dev/community/) to use online renders.
+
 ## [0.2.2] - 2026-12-31
 
 ### Added

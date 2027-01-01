@@ -1,6 +1,6 @@
 # Render interface v1
 
-AuraColor 4K Community keeps its ordinary editing and PNG export local. Choosing a mode sends nothing. **Send pixels & save PNG** submits one edited frame to the current host. When opened as a downloaded file, the default service is https://auracolor.aunysillyme.com. The editor displays the destination before sending. The official website checks `/availability.json` for the `available` boolean without starting the renderer. The downloaded file makes no automatic network request.
+AuraColor 4K Community keeps its ordinary editing and PNG export local. Choosing a mode sends nothing. **Send pixels & save PNG** submits one edited frame to the current host. When opened as a downloaded file, the default service is https://auracolor.aunysillyme.dev. The editor displays the destination before sending. The official website checks `/availability.json` for the `available` boolean without starting the renderer. The downloaded file makes no automatic network request.
 
 ## Request
 

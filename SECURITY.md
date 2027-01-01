@@ -10,7 +10,7 @@ Keep sensitive details out of issues, pull requests and public comments. The mai
 
 - **Local edits** and **Save PNG** keep image pixels in the browser. These features work offline.
 - **Online processing** sends the full edited image only when you choose **Send pixels & save PNG**. The image itself may contain private information even though the filename and original metadata stay local.
-- **Downloaded files** default to `https://auracolor.aunysillyme.com` for online rendering. A modified build can change that destination. Use a trusted copy.
+- **Downloaded files** default to `https://auracolor.aunysillyme.dev` for online rendering. A modified build can change that destination. Use a trusted copy.
 - **Hosted copies** send to the same origin. Check the host's privacy policy before sending an image. Only the official site registers the service worker for offline reloads. It caches the app shell and excludes photos and render responses.
 - **Report** unexpected destinations, image transfers without your action or cached photos through the private channel above.
 - **Plugins** run as part of the page and can read image pixels. Review changes to plugins and only run builds from a source you trust.

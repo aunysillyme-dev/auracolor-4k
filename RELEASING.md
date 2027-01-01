@@ -17,7 +17,7 @@ npm run test:browser
 4. Disconnect the network and open `dist/AuraColor-4K-Community.html` directly. Try the divider with the arrow keys, change a slider and reset. Check **About** for the license. Verify the page offers local export without a service.
 5. Select **Download editor for offline use**. Reopen the downloaded copy without a connection and verify that you can edit and save the demo.
 6. Start the local development service with the built HTML. Run `npm run test:connected` from this checkout. Verify that a failed render leaves local export usable. Use synthetic data for all submission checks.
-7. Verify the [v1 destination](docs/API.md) for both contexts. The downloaded file defaults to `https://auracolor.aunysillyme.com`. A hosted copy sends to its own origin. Confirm there is no automatic pixel transfer.
+7. Verify the [v1 destination](docs/API.md) for both contexts. The downloaded file defaults to `https://auracolor.aunysillyme.dev`. A hosted copy sends to its own origin. Confirm there is no automatic pixel transfer.
 8. Inspect both files for credentials, private engine assets and external dependencies. Resolve failures before distribution. Record the SHA-256 digests.
 
 ```sh
@@ -30,7 +30,7 @@ shasum -a 256 dist/AuraColor-4K-Community.html dist/sw.js
 2. Attach `dist/AuraColor-4K-Community.html` for users to download. Provide its digest, test results, changes and known limits.
 3. Download the attachment, verify its digest and reopen it offline.
 
-Website deployment, npm publication and visibility changes are separate decisions. For an approved website deployment, serve the same HTML with the matching `sw.js`. On `https://auracolor.aunysillyme.com`, check a first online visit and an offline reload in a supported browser. Confirm that the service worker caches only the app shell and that independent origins skip registration.
+Website deployment, npm publication and visibility changes are separate decisions. For an approved website deployment, serve the same HTML with the matching `sw.js`. On `https://auracolor.aunysillyme.dev`, check a first online visit and an offline reload in a supported browser. Confirm that the service worker caches only the app shell and that independent origins skip registration.
 
 ## Recover from a bad build
 
