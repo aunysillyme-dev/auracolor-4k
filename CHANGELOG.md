@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1] - 2027-01-02
+
+### Fixed
+
+- Scene-aware analysis now declares variable mask dimensions for the browser segmentation model. This removes the ONNX output-size warning while preserving existing model downloads and image results.
+
 ## [0.3.0] - 2027-01-02
 
 ### Added
