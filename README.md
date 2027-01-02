@@ -4,26 +4,22 @@
 
 ![Node 22.14+](https://img.shields.io/badge/Node-22.14%2B-0E1712?style=flat-square&labelColor=0E1712&color=0E1712&logoColor=3DF07A&logo=nodedotjs) [![License MIT](https://img.shields.io/badge/License-MIT-0E1712?style=flat-square&labelColor=0E1712&color=0E1712&logoColor=3DF07A&logo=github)](LICENSE) [![CI Checks](https://img.shields.io/badge/CI-Checks-0E1712?style=flat-square&labelColor=0E1712&color=0E1712&logoColor=3DF07A&logo=githubactions)](https://github.com/aunysillyme-dev/auracolor-4k/actions/workflows/ci.yml) [![Open in Codespaces](https://img.shields.io/badge/Open%20in-Codespaces-0E1712?style=flat-square&labelColor=0E1712&color=0E1712&logoColor=3DF07A&logo=github)](https://codespaces.new/aunysillyme-dev/auracolor-4k)
 
-**Correct a color cast, compare the change and save a full-resolution or 4K PNG in your browser.**
+**Correct a color cast, compare the result and save a full-resolution or 4K PNG in your browser.**
 
-[Open AuraColor 4K](https://auracolor.aunysillyme.dev/) · [Open Community and download it for offline use](https://auracolor.aunysillyme.dev/community/)
+[Open the full editor](https://auracolor.aunysillyme.dev/) · [Open the compact Community editor](https://auracolor.aunysillyme.dev/community/)
 
-Choose **Download editor for offline use** in Community. If you downloaded a GitHub pre-release through v0.2.2, get a fresh copy from Community to use online renders. Older copies still edit and export locally.
+Version 0.3.0 includes the [full website editor](studio/) and the [compact, single-file editor](src/). Both let you edit and save locally without a key. The full editor includes the ten-image gallery, per-image history, Natural and Adaptive correction, Scene-aware editing, sharpening and depth. The compact editor fits in one HTML file you can open from disk.
 
-Community works online and offline in one HTML file. Editing and **Save PNG** run in your browser. When you’re online, you can choose **Send pixels & save PNG** to send the full edited image to AuraLume for processing.
-
-```sh
-npm ci --ignore-scripts && npm run build
-```
+The official site also connects to **AuraLume** for optional online renders and **Projects** for cloud saves. This repository includes the browser clients. The services run separately. See [what leaves your device](NOTICE.md).
 
 | What you want to do | What to use |
 | --- | --- |
 | Take the orange cast out of a picture | Sample a white wall with **Neutral** |
-| Bring back the dark end of a washed-out image | Choose **Black point** and tap a deep shadow |
+| Bring back dark tones in a washed-out image | Choose **Black** or **Black point** and tap a deep shadow |
 | Find out how much a color changed | Point at a pixel and compare its two hex values |
-| Check the edit at a glance | Drag **Wipe** or switch between **Original** and **Edited** |
-| Make a larger copy on your device | Choose **4K resize** and **Save PNG** |
-| Request automatic grading online | Choose **Auto grade** in AuraLume and **Send pixels & save PNG** |
+| Check the edit at a glance | Drag the divider in **Wipe** |
+| Try a 4K example without using render minutes | Choose a thumbnail, then **Try demo** → **4K** → **Download demo 4K PNG** |
+| Make a larger copy of your edit on this device | Choose **4K** → **Save standard 4K PNG** or use **4K resize** in Community |
 
 ![](docs/readme/divider.svg)
 
@@ -31,15 +27,25 @@ npm ci --ignore-scripts && npm run build
 
 ## <picture><source media="(prefers-color-scheme: light)" srcset="docs/readme/section-01-light.svg"><img src="docs/readme/section-01.svg" alt="01 / Quick start" width="550" height="40"></picture>
 
-1. Install Node.js 22.14+ with npm on a development machine.
-2. Run the build command above from the repository root.
-3. Open `dist/AuraColor-4K-Community.html` in a browser with Canvas 2D support.
-4. Try the Stillwater demo. Drag the divider across the water and watch the colors change.
-5. Choose **Open image**, drop a file or paste a JPG, PNG or WebP.
-6. Save your edit before replacing the image or closing the tab.
+### Run the full website locally
+
+Use Node.js 22.14+ and npm from the repository root. The fetch step downloads the pinned public gallery, branding and scene files from [AuraColor](https://auracolor.aunysillyme.dev/). Use Python 3 or another static server to serve the output at the site root.
+
+```sh
+npm ci
+npm run fetch:studio
+npm run build:studio
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/studio
+```
+
+Open [the local editor](http://127.0.0.1:8000/). Choose a thumbnail and drag the divider to compare it with a saved Quality render. **Try demo** opens the original for editing. Use **Add images** to work on several files in one tab. The default build runs without a backend. See the [build guide](docs/BUILD.md) for the connected configuration and tests.
+
+### Build a portable copy
+
+After `npm ci`, run `npm run build` and open `dist/AuraColor-4K-Community.html` directly. You can skip the studio downloads. Try Stillwater, then choose **Open image**, drop a file or paste a JPG, PNG or WebP.
 
 > [!TIP]
-> Choose **Download editor for offline use** to keep a copy of the editor. Save your image separately with **Save PNG**.
+> In [Community](https://auracolor.aunysillyme.dev/community/), choose **Download editor for offline use** to skip the build. Save your photo separately with **Save PNG**. For online renders, replace any pre-release copy through v0.2.2 with the current download.
 
 ![](docs/readme/divider.svg)
 
@@ -47,13 +53,14 @@ npm ci --ignore-scripts && npm run build
 
 ## <picture><source media="(prefers-color-scheme: light)" srcset="docs/readme/section-02-light.svg"><img src="docs/readme/section-02.svg" alt="02 / Color and detail" width="550" height="40"></picture>
 
-1. Choose **Neutral** and tap something that should look gray or white.
-2. Choose **Black point** and tap an area that should look close to black.
-3. Adjust **Temperature** for blue or amber and **Tint** for green or magenta.
-4. Balance **Brightness**, **Contrast** and **Saturation**. The gray histogram shows your original. Peach shows the edit.
-5. Focus the wipe handle and press the arrow keys for a precise comparison.
+1. Start with **Natural** for separate adjustments to shadows, midtones and highlights. Compare it with **Adaptive** for a whole-image correction.
+2. Choose **Neutral** and tap a gray or white object. Use **Black** to set a deep shadow.
+3. If a sunset loses its warmth, try **Recover warm light**. Choose **Pop** and compare against **Color only** to judge sharpening and depth.
+4. Try [Scene-aware](docs/SCENE.md) to adjust local contrast using object and depth estimates. For your own image, **Run on this device** downloads about 101 MB on first use and analyzes the photo in the browser.
 
-**Clear** removes the samples. **Reset** also clears the sliders and the plugin. The original stays in memory until you replace it or close the tab.
+In the compact editor, **Temperature**, **Tint**, **Brightness**, **Contrast** and **Saturation** adjust one image at a time. **Clear** removes samples. **Reset** also clears sliders and the plugin.
+
+Both builds keep up to 50 edits per open image. Use **Undo** (Ctrl+Z or ⌘Z) and **Redo** (add Shift). A slider drag counts as one step. Save your edits before you close or reload the tab.
 
 ![](docs/readme/divider.svg)
 
@@ -61,12 +68,11 @@ npm ci --ignore-scripts && npm run build
 
 ## <picture><source media="(prefers-color-scheme: light)" srcset="docs/readme/section-03-light.svg"><img src="docs/readme/section-03.svg" alt="03 / Export" width="550" height="40"></picture>
 
-1. Choose **Original size** for the same dimensions, or **4K resize** for a 3,840-pixel long edge.
-2. Select **Save PNG** to download a separate file.
+**Save PNG** exports the original dimensions in the full editor. For a larger local copy, open **4K** and select **Save standard 4K PNG**. In Community choose **Original size** or **4K resize**, then **Save PNG**.
 
 A 1,600 × 900 image becomes 3,840 × 2,160. A square becomes 3,840 × 3,840. Larger originals keep their dimensions. The browser interpolates new pixels. Keep the original for fine text, faces and color-critical work.
 
-The editor accepts one image up to 16 megapixels and 16,384 pixels on either side. Large canvases need enough device memory. Export preserves transparency. It creates a new PNG from canvas pixels and does not copy the source file's metadata.
+The full editor accepts up to 25 megapixels per image. Community and the online render interface accept up to 16 megapixels. All three limit each side to 16,384 pixels. Large canvases also need enough device memory. Local export preserves transparency and creates a new PNG from canvas pixels without copying the source file's metadata.
 
 ![](docs/readme/divider.svg)
 
@@ -74,7 +80,7 @@ The editor accepts one image up to 16 megapixels and 16,384 pixels on either sid
 
 ## <picture><source media="(prefers-color-scheme: light)" srcset="docs/readme/section-04-light.svg"><img src="docs/readme/section-04.svg" alt="04 / Plugins" width="550" height="40"></picture>
 
-Select **Monochrome** in the Plugin menu to try the included example.
+In the compact editor, select **Monochrome** in the Plugin menu to try the included example.
 
 1. Implement the [TypeScript plugin interface](src/core.ts) with an ID, display name and synchronous `apply` function.
 2. Add it to the `plugins` array.
@@ -89,22 +95,20 @@ See the [worked plugin example](docs/PLUGINS.md). Only compile source you trust.
 
 ## <picture><source media="(prefers-color-scheme: light)" srcset="docs/readme/section-05-light.svg"><img src="docs/readme/section-05.svg" alt="05 / Editions" width="550" height="40"></picture>
 
-The same HTML file runs from disk and on a website. In either case, you can make adjustments, run plugins, resize to 4K and save a PNG locally.
-
-| Where you open the editor | How to work offline | Where an optional render goes |
+| Editor | How to work offline | Optional services |
 | --- | --- | --- |
-| Downloaded HTML file | Open the file in a browser | `https://auracolor.aunysillyme.dev` by default |
-| [Hosted Community editor](https://auracolor.aunysillyme.dev/community/) | Reopen the page after the browser has cached it, or download the HTML | The same site |
-| Independent website | Download the HTML | That site's own compatible service |
+| [Full website](https://auracolor.aunysillyme.dev/) | Wait for offline readiness, then reopen in the same browser | Same-origin AuraLume and Projects |
+| Self-hosted studio | Serve the built files locally or use the offline cache | The connected build needs compatible services on your own origin |
+| [Community](https://auracolor.aunysillyme.dev/community/) | Download the HTML and open it directly | Hosted copies use their own origin. The downloaded file defaults to `https://auracolor.aunysillyme.dev` |
 
-On the official site, supported browsers cache the editor after the first online visit. Photos stay out of that cache. Keep the downloaded HTML file for reliable offline use.
+The studio can cache the editor and public demo resources. It fetches full demo PNGs only when requested. Demo downloads show the saved Quality result at 100% grade. To keep your edits, choose local export. Stillwater uses only local export. Neither demo workflow spends render minutes.
 
 **To request an online render**
 
-1. Check that the editor shows an available connection.
-2. Choose **Auto grade** or a grading and 4K mode.
+1. Open your own image. On the full website, open **4K**.
+2. Choose **Auto grade** or an enlargement mode. Adjust **Grade strength** for gentler correction or choose **Keep my grade** to skip automatic grading during enlargement.
 3. Review the destination and privacy terms before sending a sensitive photo.
-4. Choose **Send pixels & save PNG** to submit your full edited image. The filename and original metadata stay on your device.
+4. Choose **Send pixels & save PNG** to submit one full-resolution frame. The dialog identifies the pixels being sent. The filename and original metadata stay on your device.
 
 The official service shares **100 minutes each month** across all users. Time resets on the first day of each month at 00:00 UTC. If there is too little time left for your render, you can request more time by [emailing Auny](mailto:auny@aunysillyme.com?subject=AuraColor%204K%20-%20More%20AuraLume%20time) or [sending a DM on X](https://x.com/messages/compose?recipient_id=153438388). Local editing and **Save PNG** stay available without using any minutes.
 
@@ -112,11 +116,12 @@ The official service shares **100 minutes each month** across all users. Time re
 flowchart LR
   Photo --> Editor
   Editor -->|Save PNG| Local[Browser export]
+  Editor -->|Save project| Projects[Original file and settings]
   Editor -->|User chooses Send| Service[Online processor]
   Service -->|Rendered pixels| PNG[Browser encodes PNG]
 ```
 
-Independent hosts must provide their own [v1 render interface](docs/API.md) on the same origin. Developers can change the downloaded file’s default destination in the source before building. Auny LLC’s proprietary AuraLume engine and its weights stay outside Community. See [licensing and privacy](NOTICE.md).
+Independent hosts can run the local editor alone or build with `npm run build:studio -- --connected` for the same-origin service controls. Supply your own [v1 render interface](docs/API.md) and Projects backend for these features. AuraLume's proprietary implementation and weights stay outside this repository. See [licensing and privacy](NOTICE.md).
 
 ![](docs/readme/divider.svg)
 
@@ -126,17 +131,18 @@ Independent hosts must provide their own [v1 render interface](docs/API.md) on t
 
 ### Can I use Community without an API key?
 
-Yes. Open the standalone HTML file and edit offline.
+Yes. Both the default studio and the portable HTML support local editing without a key.
 
 ### Does 4K resize run a neural model?
 
 - **4K resize** uses browser interpolation.
+- **Classic** and **Turbo** are online resize options that support transparency.
 - **Grade + Fast 4K** and **Grade + Quality 4K** use an online neural processor when available.
 
 ### Does choosing an image upload it?
 
 - Opening, editing and choosing **Save PNG** keep the photo on your device.
-- Only **Send pixels & save PNG** sends the edited pixels to a service.
+- **Send pixels & save PNG** sends a frame for processing. **Save project** uploads the original file, including any embedded metadata, and current settings to your account. The edit history stays in this tab.
 
 ### Can I keep editing after a failed render?
 
@@ -158,7 +164,7 @@ Yes. The same local controls and **Save PNG** are available.
 A useful first contribution is a keyboard interaction test, a small filter or a reproducible color correction example.
 
 1. Read [Contributing](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
-2. Run `npm test` and `npm run test:browser`.
+2. Run the [checks for the build you changed](docs/BUILD.md#verification).
 3. Include your results in a pull request.
 4. If you are an outside contributor, read [CLA.md](CLA.md) and check the agreement in your own pull request if you agree.
 
@@ -174,4 +180,4 @@ Read the [build plan](docs/BUILD.md), [release checklist](RELEASING.md), [change
 
 Created by [Auny](https://github.com/aunysillyme) at Auny LLC. See [credits](CREDITS.md) and [source notes](docs/PROVENANCE.md).
 
-The Community editor and client code are under the [MIT License](LICENSE). The [notice](NOTICE.md) explains the separate rights for AuraLume, branding and user images.
+The browser source is under the [MIT License](LICENSE). The [notice](NOTICE.md) explains the separate terms for AuraLume, branding, images and scene assets.

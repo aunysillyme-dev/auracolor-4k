@@ -15,8 +15,8 @@ const response=Buffer.concat([Buffer.from([0,50,255]),Buffer.alloc(width*height*
 const cors={
   'access-control-allow-origin':'null',
   'access-control-allow-methods':'POST, OPTIONS',
-  'access-control-allow-headers':'accept, content-type, x-width, x-height, x-mode',
-  'access-control-expose-headers':'x-width, x-height, x-auralume-error, x-auralume-reset, retry-after',
+  'access-control-allow-headers':'accept, content-type, x-width, x-height, x-mode, x-grade-strength, x-keep-grade',
+  'access-control-expose-headers':'x-width, x-height, x-auralume-error, x-auralume-reset, retry-after, x-grade-strength, x-keep-grade',
 }
 const tmp=await mkdtemp(resolve(tmpdir(),'auracolor-'))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',chromiumSandbox:true})
@@ -26,7 +26,7 @@ try {
   const page=await browser.newPage({viewport:{width:1360,height:900},offline:true,acceptDownloads:true,timezoneId:'America/Los_Angeles'})
   const context=page.context()
   const errors=[],network=[],posts=[],downloads=[]
-  let rejection,releaseDenial
+  let rejection,releaseDenial,override
   const pendingDenial=new Promise(resolve=>{releaseDenial=resolve})
   page.setDefaultTimeout(6000)
   page.on('pageerror',e=>errors.push(e.message))
@@ -47,11 +47,13 @@ try {
       status:429,headers:{...cors,'content-type':'text/plain',...rejection},
       body:'<a href="https://example.invalid/">Untrusted link</a>'
     })
-    return route.fulfill({
-      status:200,
-      headers:{...cors,'content-type':mime,'x-width':String(width),'x-height':String(height)},
-      body:response,
-    })
+    const input=request.headers(), turbo=input['x-mode']==='turbo'
+    const echo={}
+    for(const key of ['x-keep-grade','x-grade-strength']) if(key in input)echo[key]=input[key]
+    const headers={...cors,...(override??echo),'content-type':mime,
+      'x-width':String(turbo?3840:width),'x-height':String(turbo?256:height)}
+    const body=turbo?Buffer.concat([Buffer.from([255]),Buffer.alloc(3840*256*4,Buffer.from(graded))]):response
+    return route.fulfill({status:200,headers,body})
   })
 
   const status=message=>page.waitForFunction(
@@ -88,7 +90,35 @@ try {
   await page.waitForSelector('#save:enabled')
   await connection(false)
   assert(await page.locator('#saveApp').isHidden())
-  assert.match(await page.innerText('#transfer'),/auracolor\.aunysillyme\.dev/)
+  assert(await page.locator('#demoNote').isVisible())
+  assert(await page.locator('#render').isHidden())
+  assert(await page.locator('#undo').isDisabled())
+  const slider=page.locator('#temperature')
+  const box=await slider.boundingBox()
+  await page.mouse.move(box.x+box.width*.38,box.y+box.height/2)
+  await page.mouse.down()
+  await page.mouse.move(box.x+box.width*.75,box.y+box.height/2,{steps:12})
+  await page.mouse.up()
+  const dragged=await slider.inputValue()
+  assert(Number(dragged)>20)
+  await page.click('#undo')
+  assert.equal(await slider.inputValue(),'-24')
+  assert(await page.locator('#undo').isDisabled(),'One undo must restore the whole drag')
+  await page.keyboard.press('Control+Shift+z')
+  assert.equal(await slider.inputValue(),dragged)
+  await page.keyboard.press('Meta+z')
+  assert.equal(await slider.inputValue(),'-24')
+  await page.selectOption('#plugin','monochrome')
+  assert(await page.locator('#redo').isDisabled(),'New edits clear the redo branch')
+  await page.click('#reset')
+  await page.click('#undo')
+  assert.equal(await page.inputValue('#plugin'),'monochrome')
+  await context.setOffline(false)
+  await page.waitForFunction(()=>navigator.onLine)
+  await page.locator('#render').dispatchEvent('click')
+  assert.equal(network.length,0,'Stillwater never contacts the service')
+  await context.setOffline(true)
+  await connection(false)
   const source=await page.evaluate(([w,h])=>{
     const c=document.createElement('canvas')
     c.width=w;c.height=h
@@ -99,6 +129,9 @@ try {
   },[width,height])
   await page.locator('#file').setInputFiles({name:filename,mimeType:'image/png',buffer:Buffer.from(source,'base64')})
   await page.getByText(filename,{exact:true}).waitFor()
+  assert(await page.locator('#undo').isDisabled())
+  assert(await page.locator('#redo').isDisabled())
+  assert.match(await page.innerText('#transfer'),/auracolor\.aunysillyme\.dev/)
   await page.locator('#temperature').fill('20')
   const warm=[110,100,90,255]
   await save('#save','AuraColor',warm)
@@ -129,6 +162,8 @@ try {
   assert.equal(headers.origin,'null')
   assert.equal(headers.accept,mime)
   assert.equal(headers['x-mode'],'grade')
+  assert.equal(headers['x-grade-strength'],undefined)
+  assert.equal(headers['x-keep-grade'],undefined)
   assert.equal(headers['x-width'],String(width))
   assert.equal(headers['x-height'],String(height))
   assert.equal(headers['content-type'],'application/octet-stream')
@@ -209,12 +244,83 @@ try {
   await save('#render','AuraLume-grade',graded)
   assert.equal(posts.length,8)
   assert.equal(downloads.length,7,'A rejected request must never produce a download')
+
+  // The service must confirm nondefault grade settings on either response format.
+  await page.locator('#gradeStrength').fill('0')
+  await save('#render','AuraLume-grade',graded)
+  assert.equal(posts.at(-1).headers()['x-grade-strength'],'0')
+  override={'x-grade-strength':'99'}
+  await page.click('#render')
+  await status('did not confirm X-Grade-Strength')
+  assert.equal(downloads.length,8)
+  override=undefined
+  const image=await page.evaluate(()=>{
+    const c=document.createElement('canvas')
+    c.width=960;c.height=64
+    const g=c.getContext('2d')
+    g.fillStyle='#646464'
+    g.fillRect(0,0,959,64)
+    return c.toDataURL().split(',')[1]
+  })
+  await page.locator('#file').setInputFiles({name:'Stillwater.png',mimeType:'image/png',buffer:Buffer.from(image,'base64')})
+  await page.getByText('Stillwater.png',{exact:true}).waitFor()
+  assert.equal(await page.inputValue('#gradeStrength'),'100')
+  await slider.fill('20')
+  await page.selectOption('#engineMode','turbo')
+  await page.locator('#gradeStrength').fill('37')
+  const turbo=async keep=>{
+    const before=posts.length
+    const [d]=await Promise.all([page.waitForEvent('download'),page.click('#render')])
+    assert.equal(d.suggestedFilename(),'AuraLume-turbo-3840x256.png')
+    const png=await readFile(await d.path())
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[3840,256])
+    assert.equal(posts.length,before+1)
+    const req=posts.at(-1)
+    assert.equal(req.headers()['x-mode'],'turbo')
+    assert.equal(req.headers()['x-keep-grade'],keep?'1':undefined)
+    assert.equal(req.headers()['x-grade-strength'],keep?undefined:'37')
+    assert.deepEqual([...req.postDataBuffer().subarray(0,4)],warm)
+    assert.equal(req.postDataBuffer().at(-1),0)
+  }
+  await turbo(false)
+  await page.check('#keepGrade')
+  assert(await page.locator('#gradeStrength').isDisabled())
+  await turbo(true)
+  override={}
+  await page.click('#render')
+  await status('did not confirm X-Keep-Grade')
+  assert.equal(downloads.length,10)
+  await page.selectOption('#engineMode','grade')
+  assert(await page.locator('#keepGrade').isHidden())
+  assert(await page.locator('#gradeStrength').isEnabled())
+  const count=posts.length
+  await page.click('#sample')
+  await page.getByText('Stillwater',{exact:true}).waitFor()
+  await page.locator('#render').dispatchEvent('click')
+  assert(await page.locator('#render').isDisabled())
+  const originalAmount=await slider.inputValue()
+  await slider.fill('30')
+  const [local]=await Promise.all([page.waitForEvent('download'),page.evaluate(()=>{
+    document.getElementById('undo').click()
+    document.getElementById('save').click()
+  })])
+  assert.equal(await slider.inputValue(),originalAmount)
+  const identical=await page.evaluate(async png=>{
+    const image=await createImageBitmap(new Blob([Uint8Array.from(atob(png),c=>c.charCodeAt(0))],{type:'image/png'}))
+    const canvas=new OffscreenCanvas(image.width,image.height)
+    canvas.getContext('2d').drawImage(image,0,0)
+    const bytes=c=>new Uint32Array(c.getContext('2d').getImageData(0,0,c.width,c.height).data.buffer)
+    const expected=bytes(document.getElementById('after')),actual=bytes(canvas)
+    return actual.length===expected.length && actual.every((v,i)=>v===expected[i])
+  },(await readFile(await local.path())).toString('base64'))
+  assert(identical,'Immediate demo save must include the restored edit')
+  assert.equal(posts.length,count)
   for(const r of network) {
     assert.equal(r.url(),endpoint)
     assert(['OPTIONS','POST'].includes(r.method()))
   }
   assert.deepEqual(errors,[])
-  console.log('Same-tab offline editing, explicit grade, cancellation, limits and local recovery passed.')
+  console.log('History, local-only demo, Turbo, grade settings, cancellation, limits and local recovery passed.')
 } finally {
   release()
   await browser.close()

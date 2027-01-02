@@ -2,10 +2,10 @@
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and [the build plan](docs/BUILD.md). Work from source and keep generated files out of commits.
 
-- Edit the TypeScript under `src/`. The editor displays the image, and `src/core.ts` handles pixel operations, dimensions and plugins. The bundler in `scripts/` assembles the HTML and computes the script hash.
-- Keep one self-contained editor with no runtime packages. Preserve offline editing, local **Save PNG**, alpha, aspect ratio and the original pixel buffer. Test using the demo or synthetic pixels.
-- The build produces `dist/AuraColor-4K-Community.html` and `dist/sw.js`. Only the official site registers the service worker. Cache the app shell only. Keep images and render responses out of persistent storage.
-- Require an explicit **Send pixels & save PNG** action before submitting pixels. A hosted copy uses its own origin. The local file defaults to `https://auracolor.aunysillyme.dev`. Verify that a failed request leaves local editing and export usable. Exclude private engine source, models, credentials and real uploads.
-- Use Node.js 22.14 or newer. Run `npm ci --ignore-scripts` and `npm test`. Run `npm run test:browser` with sandboxed Chromium on an appropriate test machine. Set `CHROMIUM` to override `/usr/bin/chromium`. Run `npm run test:connected` against the local development service for integration changes.
+- Edit the full website under `studio/` and the compact HTML under `src/`. Both use the size, timing and response helpers under `src/`. Build scripts live in `scripts/`. Keep the compact editor self-contained with no runtime packages.
+- Preserve offline editing, Undo and Redo, local **Save PNG**, alpha, aspect ratio and the original pixel buffer. Test using the demos or synthetic pixels. Keep user images and API responses out of service worker caches.
+- The default studio build uses local editing. Preserve the explicit **Send pixels & save PNG** and **Save project** actions for online processing and cloud storage. Keep demos off the renderer. Hosted clients use their own origin. The downloaded file defaults to `https://auracolor.aunysillyme.dev`. A failed request must leave local editing and export usable.
+- Keep private engine code, weights, credentials and real uploads outside the repository. Fetch pinned public media and [scene files](docs/SCENE.md) separately and retain the notices.
+- Use Node.js 22.14 or newer. Run `npm ci`, `npm test` and `npm run test:browser` with sandboxed Chromium. Set `CHROMIUM` to override `/usr/bin/chromium`. For studio changes, run `npm run fetch:studio`, `npm run build:studio -- --connected` and `npm run test:studio`. For compact integration changes, run `npm run test:connected` against a local development service.
 - Report changed behavior, checks run, failures and any untested paths. Follow [SECURITY.md](SECURITY.md) for sensitive reports. Leave the CLA checkbox for the contributing person.
 - Follow [RELEASING.md](RELEASING.md) for approved releases. Keep repository visibility, publication and website deployment separate from routine development.

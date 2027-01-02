@@ -71,7 +71,9 @@ try {
 
   await page.goto(origin+'/')
   await page.waitForSelector('#save:enabled')
-  await page.waitForSelector('#engineMode')
+  await page.waitForSelector('#demoNote')
+  assert(await page.locator('#engineMode').isHidden())
+  await page.locator('#render').dispatchEvent('click')
   await checkLayout()
   assert.equal(posts.length,0,'Opening the editor must stay local')
   for(const [w,h,mode,reason] of [[3840,2,'classic','already 4K'],[800,96,'fast','960'],[960,64,'quality','transparency']]){

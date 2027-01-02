@@ -1,15 +1,18 @@
 # AuraColor 4K
 
-> Edit color, compare pixels and resize photos to 4K offline. A browser image editor with a TypeScript plugin API.
+> Open-source browser editor for color correction, comparison and local 4K PNG export. Version 0.3.0 includes the full AuraColor website and compact Community HTML.
 
-Install with Node.js 22.14+ and `npm ci --ignore-scripts && npm run build`. Open `dist/AuraColor-4K-Community.html`. The optional `dist/sw.js` caches the app shell only on the official site.
+Use Node.js 22.14+ and `npm ci`. For the full studio, run `npm run fetch:studio` to download pinned public assets from https://auracolor.aunysillyme.dev, then `npm run build:studio`. Serve `dist/studio/` at the site root on localhost or HTTPS. Run `npm run build:studio -- --connected` and `npm run test:studio` for the connected client checks.
 
-Editing and Save PNG work offline. Send pixels & save PNG submits the edited image for online rendering. Downloaded copies default to https://auracolor.aunysillyme.dev and hosted copies use their own origin. The private engine and its weights stay outside Community.
+For the compact editor, run `npm run build` and open `dist/AuraColor-4K-Community.html` from disk. It includes a TypeScript plugin example and needs no studio download.
+
+Editing and Save PNG run locally. Demos use local export or saved results without starting a render. Send pixels & save PNG submits a full-resolution frame. Save project sends the original file, project name and settings. Downloaded HTML defaults to https://auracolor.aunysillyme.dev for requested renders. Hosted copies use their own origin. The repository includes the browser clients. AuraLume and the Projects backend run separately.
 
 ## Docs
 
 - [Start using AuraColor 4K](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/README.md)
 - [Check requirements and resource budgets](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/docs/BUILD.md)
+- [Run scene analysis in the browser](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/docs/SCENE.md)
 - [Follow repository instructions](https://github.com/aunysillyme-dev/auracolor-4k/blob/main/AGENTS.md)
 
 ## Reference

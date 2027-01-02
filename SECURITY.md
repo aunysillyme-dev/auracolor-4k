@@ -9,9 +9,10 @@ Keep sensitive details out of issues, pull requests and public comments. The mai
 ## Know which file you opened
 
 - **Local edits** and **Save PNG** keep image pixels in the browser. These features work offline.
-- **Online processing** sends the full edited image only when you choose **Send pixels & save PNG**. The image itself may contain private information even though the filename and original metadata stay local.
+- **Online processing** sends a full-resolution frame only when you choose **Send pixels & save PNG**. The image itself may contain private information even though the filename and original metadata stay local.
+- **Save project** sends the original file, including any metadata, with its project name and settings to the connected site's account service.
 - **Downloaded files** default to `https://auracolor.aunysillyme.dev` for online rendering. A modified build can change that destination. Use a trusted copy.
-- **Hosted copies** send to the same origin. Check the host's privacy policy before sending an image. Only the official site registers the service worker for offline reloads. It caches the app shell and excludes photos and render responses.
+- **Hosted copies** send to the same origin. Check the host's privacy policy before sending an image. The full studio can cache the editor, public demo files and optional scene assets on HTTPS or localhost. The compact file registers a service worker only on the official origin. Both exclude user photos and render responses from their offline caches.
 - **Report** unexpected destinations, image transfers without your action or cached photos through the private channel above.
 - **Plugins** run as part of the page and can read image pixels. Review changes to plugins and only run builds from a source you trust.
 
