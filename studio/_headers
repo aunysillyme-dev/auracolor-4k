@@ -1,0 +1,23 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cache-Control: no-cache, no-transform
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Robots-Tag: noindex
+/availability.json
+  ! Cache-Control
+  Cache-Control: no-store
+/scene-worker.js
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'; base-uri 'none'
+/scene-assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable, no-transform
+/scene-models/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable, no-transform
+/preview/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'

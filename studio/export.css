@@ -1,0 +1,47 @@
+body:not(.editing) #export4k{display:none}
+.toolset #export4k{font-weight:650;letter-spacing:-.015em;color:var(--hot);padding-inline:11px}
+#exportDialog{width:min(94vw,440px);max-height:90svh;overscroll-behavior:contain}
+#exportDialog .row{gap:8px}
+#closeExport{padding-inline:9px}
+#exportDialog section{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+#exportDialog h3,#engineLabel{font-size:1rem;font-weight:600;margin:0}
+#connection,#localDimensions{font-size:.8125rem;color:var(--mute)}
+#exportDialog p{margin:7px 0 14px;font-size:.85rem;overflow-wrap:anywhere}
+#exportDialog section button,#engineMode{width:100%;min-height:43px}
+#engineMode{margin:12px 0 4px;cursor:pointer;background:#171819;border:1px solid #515254;border-radius:8px;padding:0 9px;color:inherit;font:inherit}
+#engineMode:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+#exportDialog #modeHelp{margin:4px 0 12px;color:var(--mute);line-height:1.4}
+#gradeControl{font-size:.9rem}
+#gradeAmount{color:var(--hot);font:600 .84rem var(--mono)}
+#gradeControl:has(input:disabled){opacity:.58}
+#gradeControl input:disabled{cursor:default}
+#keepGradeRow:not([hidden]){display:flex;align-items:center;gap:8px;min-height:36px;font-size:.9rem;cursor:pointer}
+#keepGrade{width:16px;height:16px;accent-color:var(--hot);margin:0;cursor:pointer}
+#keepGrade:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+#exportDialog button:disabled{cursor:default}
+#engineStatus:not(:empty){margin-top:14px;line-height:1.5;font-size:.875rem;color:var(--hot);overflow-wrap:anywhere}
+#engineStatus strong{display:block;margin-bottom:5px}
+#engineStatus .contact-options{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:10px}
+#engineStatus a{color:var(--type);text-underline-offset:3px}
+@media(max-width:840px){
+  .editing #help span,.editing #projectsButton span{display:none}
+}
+@media(max-width:590px){
+  .editing .toolset #export4k{padding-inline:7px;min-width:34px}
+}
+@media(max-width:450px){
+  .editing #save span{display:none}
+  .editing .toolset #save svg{display:block}
+  #exportDialog .guide-body{padding:16px}
+  #exportDialog section{margin-top:14px;padding-top:14px}
+}
+@media(max-width:359px){
+  .editing .top{padding-inline:6px}
+  .editing .toolset #projectsButton,.editing .toolset #open,.editing .toolset #help{padding-inline:4px}
+}
+#exportDialog #cancel{width:100%;min-height:43px;margin-top:12px}
+#demoResult .row span{font-size:.8125rem;color:var(--mute)}
+#demoDownload{display:flex;gap:8px;min-height:43px;align-items:center;justify-content:center;border-radius:8px;text-decoration:none;color:var(--type);font-weight:550}
+#demoDownload:hover{background:#343537}
+#demoDownload[aria-disabled=true]{opacity:.5;cursor:default}
+#exportDialog #demoOffline{margin-bottom:0;color:var(--mute)}

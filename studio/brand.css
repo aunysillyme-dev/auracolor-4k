@@ -1,0 +1,58 @@
+@media(min-width:480px) and (max-width:1050px){
+ body:not(.editing) .brand .wordmark{display:inline-block;margin-left:2px;padding-left:10px}
+}
+
+.top .brand{gap:8px;min-width:0;flex:0 1 auto}
+.aura-mark,.aura-name{display:block;height:auto}
+.aura-mark{width:39px;flex:none}
+.aura-name{width:154px;min-width:0;flex:0 1 auto}
+.top .toolset{flex:none}
+.editing .aura-mark{width:34px}
+.editing .aura-name{width:138px}
+
+@media(max-width:1120px){.editing .wordmark{display:none}}
+@media(max-width:740px){
+ .top .brand{gap:6px}
+ .aura-mark{width:32px}
+ .aura-name{width:135px}
+ .editing .aura-mark{width:30px}
+ .editing .aura-name{width:117px}
+}
+@media(max-width:385px){
+ .editing .aura-mark{width:26px}
+ .editing .aura-name{width:106px}
+}
+@media(max-width:359px){
+ .editing .aura-mark{width:23px}
+ .editing .top .brand{gap:3px}
+}
+
+@media(max-width:720px){
+  .editing .toolset #open span{display:none}
+  .editing .toolset #open svg{display:block}
+}
+@media(max-width:480px){
+  .editing .aura-name{width:min(110px,calc(100vw - 275px))}
+  .editing .top{gap:4px}
+}
+@media(max-width:360px){
+  .editing .aura-name{width:78px}
+}
+#guide a,#signInPanel a{color:var(--hot);text-underline-offset:3px}
+#engineStatus:focus-visible{outline:1px solid var(--hot);outline-offset:4px}
+#offlineStatus{font-size:.8125rem;color:var(--mute)}
+#demoChoices{grid-template-columns:repeat(10,minmax(0,1fr))}
+@media(max-width:590px){
+  #demoChoices{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+
+.asideTop{container-type:inline-size;gap:4px}
+.history{display:flex;margin-left:auto;align-items:center;background:var(--control);border-radius:8px}
+.history button,.asideTop #reset{font-size:13px;gap:4px;padding:0 7px;min-width:36px}
+.history button:disabled{cursor:default;background:none}
+.history button:enabled:hover{color:var(--hot)}
+.history svg{width:16px;height:16px}
+#historyStatus{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@container (max-width:285px){.history button span{display:none}}
+@container (max-width:230px){.asideTop #reset svg{display:none}}
+@media(max-width:850px){.history button,.asideTop #reset{min-height:44px;min-width:44px}}

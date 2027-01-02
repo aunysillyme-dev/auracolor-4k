@@ -1,0 +1,128 @@
+{
+  "demos": {
+    "coast": {
+      "parts": [
+        "226d994d402dfd1a172137282364bfb57428f6375159dad9b5fd333d2ae2d99b.bin"
+      ],
+      "bytes": 210889
+    },
+    "midnight": {
+      "parts": [
+        "8d31b258a7688c7f45f2b1e96a6a00d6e34c6fece33e78fe967aaa8516617bdc.bin"
+      ],
+      "bytes": 207789
+    },
+    "sorbet": {
+      "parts": [
+        "d948b1d40d6892bf64b36988c8a559654507ffbf39f15e73091fb7d3bc7bf654.bin"
+      ],
+      "bytes": 210600
+    },
+    "alpine": {
+      "parts": [
+        "2733cd2cd6006da436c5b5400cc4c432476357ef372314a9ed0b1581f7f378e6.bin"
+      ],
+      "bytes": 274548
+    },
+    "arcade": {
+      "parts": [
+        "c7d261b973a861474b4a5cae40290f0f63345fec25eafc41afd1312b8bf3e105.bin"
+      ],
+      "bytes": 279564
+    },
+    "dog": {
+      "parts": [
+        "a4419dcd332047e5be73e856fbe8800aea08681dac9194855b315e4a94465ac0.bin"
+      ],
+      "bytes": 229054
+    },
+    "market": {
+      "parts": [
+        "91a325b844f363af26d548b95593aa70caf60b806d92957c9300eb8105da17ea.bin"
+      ],
+      "bytes": 285664
+    },
+    "studio": {
+      "parts": [
+        "b44df9263367f3b220a5f620101275843d43ea792ec84a53f6ecf415085af131.bin"
+      ],
+      "bytes": 253745
+    },
+    "diner": {
+      "parts": [
+        "21053e4451ee79b6b88a54cd0aae68681c7090bc56915a1014bf29781b1eadcc.bin"
+      ],
+      "bytes": 178646
+    },
+    "snow": {
+      "parts": [
+        "d51465eeb190f9464d2304e96f9c0378a35858ac3a7966ed52f791f22841574b.bin"
+      ],
+      "bytes": 234269
+    }
+  },
+  "files": {
+    "wasm": {
+      "parts": [
+        "89b4884859666bc32115b1ac439d72ec79b9ad972e5132ca7104e657ab5ac220.bin"
+      ],
+      "bytes": 3792479,
+      "digest": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+    },
+    "seg": {
+      "parts": [
+        "bb636f69f822f015bc102a717a8e7f5c95dee05dc609a1289233ffc1dba422a0.bin",
+        "eefdd3d557b8d10a03234507ee5a42944e530e8ce2a3f20acbb2483b76167507.bin",
+        "2c0111e682303b90697118c63405eea6d48747d65869e71b255b270379215739.bin",
+        "0e400d880c89c1d0f408fc5686c09da08a33890fafd97a4e0229a0ce88cbd820.bin",
+        "99429af822f9b506ed2dfe02cd016a26c186b5d20296ba5f1a52068bea983493.bin",
+        "c52d293f14f4bc32b8cdfbdb5e118945b5d657ef3aa19d0aa46d34ca4b707e50.bin",
+        "69e94c6514d3381191d66b2db5bda70aca92839c611c73f881a036d147564236.bin",
+        "ae5796c4f33f35f7b7c60adfc6c010156cbec2687e30c470b8e9a311ded6a22a.bin",
+        "700655351224171f128aefe59a71cca51fbd0fa9971a3552ba88a8840acc6323.bin",
+        "2e7d4b23905c75e1cab8c7cf0ce2caa9973a9010cc55df793b38d2309ea280b6.bin"
+      ],
+      "bytes": 79401379,
+      "digest": "afd9f02d864302d690356fd4bfcb2feed2397a1190bf46a7306cb430464d734a"
+    },
+    "depth": {
+      "parts": [
+        "dcd806d07642681c4c369e3c4f874b34be98602864f677fb3e78428c46d878fc.bin",
+        "01094bb6ad02464c0cf52b0b21e8739750ee01478bdde80a90c9c0b69336cf7b.bin",
+        "8f23a64a37c0a910405ff03fda33a849a8e32be5485f58709d46141b90a03c81.bin"
+      ],
+      "bytes": 17532132,
+      "digest": "eca72971aea64216d767c70c534160de53b5435b588d362bac6dbd5a73f9bf1e"
+    }
+  },
+  "companions": {
+    "runtime/ort.wasm.min.mjs": {
+      "bytes": 53725,
+      "digest": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234"
+    },
+    "runtime/ort-wasm-simd-threaded.mjs": {
+      "bytes": 24738,
+      "digest": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+    },
+    "scene-licenses/Apache-2.0.txt": {
+      "bytes": 11358,
+      "digest": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "scene-licenses/ThirdPartyNotices.txt": {
+      "bytes": 338088,
+      "digest": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+    },
+    "scene-licenses/models.txt": {
+      "bytes": 791,
+      "digest": "3c0e64e525359b341fcc1e8c77cd0775a5ae71f2a3743a9c3c150cb9dc1a423d"
+    },
+    "scene-licenses/onnxruntime.txt": {
+      "bytes": 1073,
+      "digest": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    }
+  },
+  "bundles": {
+    "scene-client.js": "0070d4c858350126667360a05566a545cc38d97a2bf57b44b10992a32a7afaf6",
+    "scene-worker.js": "b22115994d3ea6fd6f8b9ae01b631d36d9b71016557c60fc9896fcb2cfb349ef"
+  }
+}

@@ -27,6 +27,8 @@ let selected = 0
 let revision = 0
 let frame = 0
 let busy = false
+let demoActive = true
+let sourceChanged: () => void
 let cursor = [0, 0] as [number, number]
 
 function tell(message: string) { el('message').textContent = message }
@@ -100,6 +102,61 @@ function schedule() {
   tell('')
   if (!frame) frame = requestAnimationFrame(paint)
 }
+
+// One open image, up to 50 reversible edits. Store controls only, never pixel buffers.
+graph.before(el('history'))
+const undo=el<HTMLButtonElement>('undo'), redo=el<HTMLButtonElement>('redo')
+const edits:string[]=[]
+let position=-1, drag:Slider|undefined
+const snapshot=()=>JSON.stringify([settings,filter.value])
+function updateHistory() {
+  const changed=!!drag && snapshot()!==edits[position]
+  undo.disabled=!changed && position<1
+  redo.disabled=changed || position>=edits.length-1
+}
+function commit() {
+  if(!original)return
+  drag=undefined
+  const next=snapshot()
+  if(next!==edits[position]){
+    edits.length=position+1
+    edits.push(next)
+    if(edits.length>51) edits.shift()
+    position=edits.length-1
+  }
+  updateHistory()
+}
+function finishSlider() { if(drag) commit() }
+function refreshEdit() {
+  for(const key of Object.keys(controls) as Slider[]) {
+    el<HTMLInputElement>(key).value=String(settings[key])
+    el(key+'Value').textContent=String(settings[key])
+  }
+  reference=null
+  compare()
+  updateHistory()
+  schedule()
+}
+function moveEdit(delta:number) {
+  finishSlider()
+  const entry=edits[position+delta]
+  if(!entry)return
+  position+=delta
+  const [values,plugin]=JSON.parse(entry) as [Adjustments,string]
+  Object.assign(settings,values)
+  filter.value=plugin
+  refreshEdit()
+}
+undo.onclick=()=>moveEdit(-1)
+redo.onclick=()=>moveEdit(1)
+document.addEventListener('keydown',event=>{
+  if(!original || dialogs.open || event.defaultPrevented || event.isComposing ||
+     event.altKey || !(event.ctrlKey||event.metaKey))return
+  const key=event.key.toLowerCase()
+  if(key!=='z' && !(key==='y' && event.ctrlKey && !event.shiftKey))return
+  event.preventDefault()
+  moveEdit(event.shiftKey || key==='y'?1:-1)
+})
 for (const key of Object.keys(controls) as Slider[]) {
   const label = document.createElement('label')
   label.htmlFor = key
@@ -110,15 +167,19 @@ for (const key of Object.keys(controls) as Slider[]) {
   slider.max = '100'
   slider.id = key
   slider.oninput = () => {
+    if(drag!==key) finishSlider()
+    drag=key
     settings[key] = slider.valueAsNumber
     el(key+'Value').textContent = slider.value
+    updateHistory()
     schedule()
   }
+  for(const event of ['change','blur','pointercancel']) slider.addEventListener(event,finishSlider)
   label.append(slider)
   el('controls').append(label)
 }
 for (const plugin of plugins) filter.add(new Option(plugin.name,plugin.id))
-filter.onchange = schedule
+filter.onchange = () => { commit(); schedule() }
 size.onchange = () => { tell(''); updateSave() }
 
 function compare() {
@@ -164,6 +225,7 @@ photo.onpointerdown = e => {
     settings.black = level
   }
   reference=null
+  commit()
   compare()
   schedule()
 }
@@ -176,6 +238,7 @@ el('clear').onclick = () => {
   reference=null
   settings.black=0
   settings.neutral=null
+  commit()
   compare()
   schedule()
 }
@@ -184,14 +247,9 @@ document.addEventListener('keydown',e=>{
 })
 function reset(initial:Partial<Adjustments>={}) {
   Object.assign(settings,defaults(),initial)
-  for (const key of Object.keys(controls) as Slider[]) {
-    el<HTMLInputElement>(key).value = String(settings[key])
-    el(key+'Value').textContent = String(settings[key])
-  }
-  reference=null
   filter.value=''
-  compare()
-  schedule()
+  commit()
+  refreshEdit()
 }
 el('reset').onclick=()=>reset()
 function fit(){
@@ -210,7 +268,10 @@ function show(image:ImageBitmap|HTMLImageElement,w:number,h:number,name:string,d
   const pixels=ctx.getImageData(0,0,w,h)
   input.width=input.height=1
   original=pixels
-  if(el('engineStatus').querySelector('.monthly-limit')) el('engineStatus').textContent=''
+  demoActive=demo
+  edits.length=0
+  position=-1
+  drag=undefined
   startBins=histogram(pixels.data)
   for (const canvas of [source,result]) { canvas.width=w;canvas.height=h }
   context(source).putImageData(pixels,0,0)
@@ -223,6 +284,7 @@ function show(image:ImageBitmap|HTMLImageElement,w:number,h:number,name:string,d
   fit()
   reset(demo?{temperature:-24,tint:9,contrast:16,saturation:28}:{})
   paint()
+  sourceChanged()
 }
 async function load(input?:File){
   const ticket=++selected
@@ -303,8 +365,16 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
       offlineCopy.textContent='Download a copy to work offline'
     })
   }
-  el('transfer').textContent='Send the full edited image to '+destination.host+' for processing in memory. The filename and original metadata stay local.'
   const mode=el<HTMLSelectElement>('engineMode')
+  const keep=el<HTMLInputElement>('keepGrade')
+  const strength=el<HTMLInputElement>('gradeStrength')
+  const hints=new Map([
+    ['grade','Correct color at the current size.'],
+    ['classic','Resize to 4K, including transparent images.'],
+    ['turbo','Resize quickly to 4K with edge protection and transparency.'],
+    ['fast','Enlarge opaque photos and artwork to 4K.'],
+    ['quality','Enlarge opaque images to 4K with extra detail. This can take several minutes.']
+  ])
   const send=el<HTMLButtonElement>('render')
   const cancel=el<HTMLButtonElement>('cancel')
   const status=el('engineStatus')
@@ -320,23 +390,50 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
     status.replaceChildren(notice)
     status.scrollIntoView({block:'nearest'})
   }
-  mode.onchange=()=>{status.textContent=''}
   let active:AbortController|undefined
   const connection=el('connection')
-  let available=true
+  let available=false
   let generation=0
+  function controlsState(){
+    mode.disabled=keep.disabled=demoActive || !!active
+    strength.disabled=mode.disabled || keep.checked
+    send.disabled=demoActive || !!active || !navigator.onLine || !available
+    cancel.hidden=!active
+  }
+  function describe(){
+    const enlarge=mode.value!=='grade'
+    if(!enlarge)keep.checked=false
+    el('keepGradeRow').hidden=!enlarge
+    const amount=keep.checked?'Off':strength.value+'%'
+    strength.setAttribute('aria-valuetext',amount)
+    el('gradeAmount').textContent=amount
+    el('modeHint').textContent=hints.get(mode.value)??''
+    const noGrade=keep.checked || strength.valueAsNumber===0
+    for(const option of mode.options){
+      if(option.value==='grade')continue
+      const name=option.text.replace(/^Grade \+ /,'')
+      const text=noGrade?name:'Grade + '+name
+      if(text!==option.text)option.text=text
+    }
+    el('transfer').textContent='Send the full edited image to '+destination.host+
+      (noGrade?' without automatic grading.':' for a '+amount+' automatic grade.')+
+      ' The filename and original metadata stay local.'
+    status.textContent=''
+    controlsState()
+  }
+  mode.onchange=keep.onchange=strength.oninput=describe
   function syncConnection(){
     const check=++generation
-    connection.textContent=navigator.onLine?'Online':'Offline'
-    send.disabled=!!active || !navigator.onLine
-    available=true
+    available=!demoActive && navigator.onLine && location.origin!==official
+    controlsState()
+    connection.textContent=navigator.onLine?(demoActive?'Local':'Online'):'Offline'
+    if(demoActive)return
     if(!navigator.onLine){
       active?.abort('offline')
       status.textContent='Use Save PNG offline. Reconnect for AuraLume.'
-    } else if(!active){
+    } else {
       status.textContent=''
       if(location.origin===official){
-        send.disabled=true
         connection.textContent='Checking'
         void fetch('/availability.json',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(8000)})
           .then(async response=>response.ok && (await response.json()).available===true)
@@ -344,7 +441,7 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
             if(check!==generation)return
             available=ready
             connection.textContent=ready?'Online':'Not connected'
-            send.disabled=!ready || !!active
+            controlsState()
             if(!ready)status.textContent='AuraLume is unavailable. You can still edit and save locally.'
           })
       }
@@ -352,13 +449,29 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
   }
   window.addEventListener('offline',syncConnection)
   window.addEventListener('online',syncConnection)
-  syncConnection()
+  sourceChanged=()=>{
+    active?.abort('replaced')
+    el('onlineControls').hidden=demoActive
+    el('demoNote').hidden=!demoActive
+    mode.value='grade'
+    keep.checked=false
+    strength.value='100'
+    describe()
+    syncConnection()
+  }
   cancel.onclick=()=>active?.abort()
   send.onclick=async()=>{
+    if(demoActive || active || !navigator.onLine || !available)return
     if(frame) paint()
-    if(!adjusted || active || !navigator.onLine || !available)return
+    if(!adjusted)return
     const {width:w,height:h,data}=adjusted
     const choice=mode.value
+    const preserve=choice!=='grade' && keep.checked
+    const amount=preserve?100:strength.valueAsNumber
+    if(!hints.has(choice) || !Number.isInteger(amount) || amount<0 || amount>100){
+      status.textContent='Choose a mode and a whole grade percentage from 0 to 100.'
+      return
+    }
     const longest=Math.max(w,h)
     if(choice!=='grade' && longest>=3840) {
       status.textContent='This image is already 4K or larger. Choose Auto grade.'
@@ -366,28 +479,31 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
     }
     if(choice==='fast' || choice==='quality') {
       if(longest<960 || Math.min(w,h)<64) {
-        status.textContent='Neural enlargement needs at least 960 pixels on the long edge and 64 on the short edge. Choose Classic.'
+        status.textContent='Fast and Quality need at least 960 pixels on the long edge and 64 on the short edge. Choose Classic or Turbo.'
         return
       }
       for(let i=3;i<data.length;i+=4) if(data[i]!==255) {
-        status.textContent='Choose Classic to preserve transparency.'
+        status.textContent='Choose Classic or Turbo to preserve transparency.'
         return
       }
     }
     const token=revision
     const {width,height}=choice==='grade'?{width:w,height:h}:size4k(w,h)
     const controller=active=new AbortController()
-    send.disabled=mode.disabled=true
-    cancel.hidden=false
+    controlsState()
     status.textContent='Processing this edit with AuraLume…'+(choice==='quality'?' Large photos can take several minutes.':'')
     const timeout=setTimeout(()=>controller.abort('timeout'),renderBudget(w,h,choice)+transferBudget(w,h,choice)+15_000)
     const out=document.createElement('canvas')
     let reached=false
     try {
+      const headers=new Headers({'Accept':'application/vnd.auralume.progress-v1','Content-Type':'application/octet-stream',
+        'X-Width':String(w),'X-Height':String(h),'X-Mode':choice})
+      if(preserve)headers.set('X-Keep-Grade','1')
+      if(amount!==100)headers.set('X-Grade-Strength',String(amount))
       const response=await fetch(destination,{
         method:'POST',mode:fileCopy?'cors':'same-origin',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',
         signal:controller.signal,
-        headers:{'Accept':'application/vnd.auralume.progress-v1','Content-Type':'application/octet-stream','X-Width':String(w),'X-Height':String(h),'X-Mode':choice},
+        headers,
         body:data
       })
       reached=true
@@ -408,6 +524,12 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
         const reason=response.headers.get('content-type')?.startsWith('text/plain') ? await response.text() : ''
         throw Error('HTTP '+response.status+' '+reason)
       }
+      for(const key of ['X-Keep-Grade','X-Grade-Strength']){
+        if(response.headers.get(key)!==headers.get(key)){
+          await response.body?.cancel()
+          throw Error('The service did not confirm '+key+'. No file was saved.')
+        }
+      }
       const pixels=await receiveFrame(response,width,height,percent=>{
         status.textContent=percent?'Rendering with AuraLume · '+percent+'%':'Processing this edit with AuraLume…'
       })
@@ -425,6 +547,7 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
       download(blob,'AuraLume-'+choice,width,height)
       status.textContent='AuraLume PNG ready · '+width+' × '+height
     } catch(error) {
+      if(controller.signal.reason==='replaced')return
       if(controller.signal.aborted) status.textContent=controller.signal.reason==='offline'?'Offline. Local export is still available.':controller.signal.reason==='timeout'?'Timed out. Try Fast or Classic.':'Canceled.'
       else {
         console.error(error)
@@ -434,9 +557,7 @@ function download(blob:Blob,prefix:string,width:number,height:number) {
     } finally {
       clearTimeout(timeout)
       active=undefined
-      cancel.hidden=true
-      mode.disabled=false
-      send.disabled=!navigator.onLine || !available
+      controlsState()
       out.width=out.height=1
     }
   }

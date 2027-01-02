@@ -1,0 +1,28 @@
+.group.engine{margin-top:5px}
+.engine button{flex:1;font-size:.875rem}
+.engine button[aria-pressed=true]{color:var(--hot);background:#36251f}
+#projectsButton{padding:0 7px;color:var(--type)}
+#projectsButton svg{width:19px;height:19px}
+#projectsDialog{width:min(94vw,475px);max-width:95vw;max-height:88svh}
+#projectsDialog .guide-body{padding:22px}
+#projectsDialog .row{gap:10px}
+#projectsDialog .actionRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#projectsDialog .actionRow button{flex:auto;min-height:43px}
+#cloudStatus{color:var(--hot);overflow-wrap:anywhere}
+#cloudStatus.error{color:#ffb29e}
+#shelf>.row{margin:15px 0;color:var(--mute);font-size:.88rem}
+#savePanel{padding:16px;background:#171819;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+#savePanel input{display:block;width:100%;background:#262729;padding:10px 12px;border:1px solid #595959;border-radius:7px;margin:8px 0;font-size:1rem}
+#savePanel p{margin:10px 0 14px;font-size:.825rem}
+#saveProject{width:100%}
+#savedList{margin:0;padding:0;list-style:none}
+#savedList li{border-top:1px solid var(--line);padding:12px 0;display:flex;align-items:center;gap:6px}
+#savedList li div{min-width:0;flex:1;overflow-wrap:anywhere}
+#savedList li small{display:block;color:var(--mute);margin-top:4px}
+#savedList li button{padding:0 9px}
+#savedList li button:last-child{color:#ffb59b}
+#projectsDialog button:focus-visible,#projectName:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+@media(max-width:850px){.group.engine{grid-column:1/-1;margin:0}.frame .chart{grid-row:3}.frame .adjustments{grid-row:3/5}}
+@media(max-width:740px){#projectsButton span,body:not(.editing) #help span{display:none}#projectsButton{padding:0 7px}.editing .toolset{gap:4px}}
+@media(max-width:475px){.editing .brand svg,.editing .wordmark{display:none}.editing .top{gap:4px}.editing .toolset button{padding:0 6px}.editing #open{width:32px}.editing .toolset #save{padding-inline:9px}}
+@media(max-width:385px){.editing #save span{display:none}.editing #save{min-width:36px}.editing .toolset{gap:2px}.editing .top{padding:0 9px}}

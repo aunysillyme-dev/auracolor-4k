@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-type="software" data-connected="STUDIO_CONNECTED">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" sizes="16x16" href="auracolor-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="auracolor-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="auracolor-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="auracolor-icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="auracolor-apple.png">
+<link rel="canonical" href="https://auracolor.aunysillyme.dev/">
+<meta name="theme-color" content="#121314">
+<meta name="author" content="Auny">
+<meta name="application-name" content="AuraColor 4K">
+<meta property="og:site_name" content="AuraColor 4K">
+<meta property="og:title" content="AuraColor 4K | Free Online Color Corrector &amp; Image Upscaler">
+<meta property="og:description" content="Balance colors, deepen blacks and sharpen your images. Save them at full size or upscale to 4K.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://auracolor.aunysillyme.dev/">
+<meta property="og:image" content="https://auracolor.aunysillyme.dev/auracolor-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AuraColor 4K by Auny, Color Corrector &amp; Image Upscaler">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Correct tints, deepen blacks and sharpen your photos. Compare before and after, then save at full resolution or upscale to 4K.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>AuraColor 4K | Free Online Color Corrector &amp; Image Upscaler</title>
+<link rel="stylesheet" href="editor.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="projects.css">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="export.css">
+</head>
+<body>
+<noscript><p style="padding:24px;color:#ffad8d">Enable JavaScript to correct images in your browser.</p></noscript>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="pipette" viewBox="0 0 24 24"><path d="M13 7l4-4a3 3 0 0 1 4 4l-4 4m-6-6 8 8M12 8l-9 9-1 5 5-1 9-9M6 14h7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></symbol>
+</defs></svg>
+<header class="top">
+<div class="brand" aria-label="AuraColor 4K by Auny">
+  <img class="aura-mark" src="auracolor-mark.png" width="166" height="200" alt="">
+  <img class="aura-name" src="auracolor-type.svg" width="396" height="64" alt="AuraColor 4K">
+  <span class="wordmark">by Auny</span></div>
+<div class="toolset"><input hidden type="file" id="file" multiple accept="image/png,image/jpeg,image/webp">
+<button id="projectsButton" STUDIO_PROJECTS aria-label="Projects" title="Open or save a private project"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Projects</span></button>
+<button id="help" title="How to use AuraColor 4K" aria-label="How to use AuraColor 4K"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.5 9a2.55 2.55 0 1 1 4 2.05c-1 .62-1.5 1.06-1.5 2.3M12 16.6v.1"/></svg><span>How to use</span></button>
+<button class="outline" id="open" hidden aria-label="Add images" title="Open local images"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span>Add images</span></button>
+<button class="primary" id="save" aria-label="Save PNG" hidden disabled><svg viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4Z M8 4v6h8V4M8 20v-6h8v6"/></svg><span>Save PNG</span></button></div>
+</header>
+<main id="home">
+  <section class="intro" aria-labelledby="headline">
+    <h1 id="headline">Fix the tint.<br><em>Keep the detail.</em></h1>
+    <p class="lede">Balance colors, deepen blacks, and sharpen your images. See the difference before you save.</p>
+    <div class="actions">
+      <button class="primary" id="choose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 13.5v5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h9M17.5 5.5h5M20 3v5M3 17l4.5-4.5L11 16l5-5 3.5 3.5"/><circle cx="8" cy="8" r="1.5"/></svg>Upload image</button>
+      <button id="demo" class="outline">Try demo</button>
+    </div>
+    <p class="formats">Or drop a JPG, PNG, or WebP anywhere</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v1"/></svg>STUDIO_PRIVACY</p>
+  </section>
+  <figure class="hero" id="preview">
+    <div id="sample">
+      <img alt="AI-generated coastal portrait with a warm color cast" src="coast-before.webp" id="portrait" fetchpriority="high" width="680" height="680" draggable="false">
+      <img alt="Coastal portrait processed with AuraLume Quality 4K" id="corrected" src="quality-v2/coast.jpg" width="680" height="680" draggable="false">
+      <span class="flag initial">Before</span><span class="flag finish" title="AuraLume · Grade + Quality 4K at 100%">Quality 4K</span>
+      <span class="handle"><span><svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/></svg></span></span>
+      <input id="split" type="range" min="0" max="100" value="44" aria-label="Slide to compare before and after" aria-describedby="howSlide">
+    </div>
+    <figcaption>
+      <span id="demoName" aria-live="polite">Coastal light</span>
+      <span id="howSlide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Drag to compare</span>
+    </figcaption>
+    <div id="demoChoices" role="group" aria-label="Choose a demo image"></div>
+  </figure>
+</main>
+<div class="target" aria-hidden="true">Drop images to edit</div>
+<div id="loading" role="status" hidden>Opening image…</div>
+
+<main class="frame" id="editor" hidden>
+<section class="workspace" aria-label="Image comparison">
+<div class="line"><div class="hgroup"><div><h1 id="name">Loading originals…</h1><div class="meta"><b id="resolution"></b><span id="credit"></span></div></div></div>
+<div class="compare">
+<div class="group" aria-label="Compare against" role="group"><button data-baseline="original" aria-pressed="true">Original</button><button id="firstRef" data-baseline="first" aria-pressed="false" title="Before the extra adaptive shadow correction">First pass</button><button id="compareColor" data-baseline="color" aria-pressed="false" disabled>Color only</button></div>
+<div class="group" aria-label="Comparison view" role="group">
+<button data-mode="pair" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="16" rx="1.2"/><rect x="14" y="4" width="8" height="16" rx="1.2"/></svg>Pair</button>
+<button data-mode="wipe" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></svg>Wipe</button>
+<button data-mode="after" aria-pressed="false">After</button></div></div></div>
+<div class="stage" id="stage" data-view="pair">
+<div class="pair" id="pair">
+<div class="picture" id="left"><canvas id="before" aria-label="Reference artwork"></canvas><span class="tag" id="oldTag">Original</span></div>
+<div class="picture" id="right"><canvas id="after" aria-label="Color-corrected artwork"></canvas><span class="tag" id="newTag">Natural</span></div>
+<input id="divider" aria-label="Before and after split position" type="range" min="0" max="100" value="50" hidden>
+<div id="wipe" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></i></div>
+</div></div>
+<div class="foot"><span id="hint">Point at a color to compare.</span>
+<div class="values" aria-label="Sampled colors before and after"><span class="sample"><i id="bSwatch"></i><span id="bText"></span></span><span>→</span><span class="sample"><i id="aSwatch"></i><span id="aText"></span></span></div></div>
+<div class="gallery"><nav class="strip" id="strip" aria-label="Choose an image"><span id="photoCount"></span></nav><button id="startOver" title="Clear all images and return to the upload screen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Start over</button></div>
+</section>
+<aside aria-label="Color controls">
+<div class="row asideTop"><h2>Correction</h2><div class="history" role="group" aria-label="Edit history">
+  <button type="button" id="undo" title="Undo (⌘ Z or Ctrl+Z)" aria-label="Undo" aria-keyshortcuts="Meta+Z Control+Z" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg><span>Undo</span>
+  </button>
+  <button type="button" id="redo" title="Redo (⇧ ⌘ Z or Ctrl+Shift+Z)" aria-label="Redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z Control+Y" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 6 6-6 6m6-6H10a6 6 0 0 0-6 6v3"/></svg><span>Redo</span>
+  </button>
+  <span id="historyStatus" role="status" aria-atomic="true"></span>
+</div>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>Reset</button></div>
+<div class="methodPanel">
+<div class="group engine" role="group" aria-label="Correction method">
+<button id="adaptive" aria-pressed="false">Adaptive</button>
+<button id="natural" aria-pressed="true" title="Estimate local color casts and preserve shadow detail">Natural</button>
+<button id="scene" aria-pressed="false" aria-controls="scenePanel">Scene-aware</button>
+</div>
+<div id="scenePanel" hidden>
+  <label id="lightChoice" hidden><input type="checkbox" id="preserveLighting" checked>Preserve lighting</label>
+  <p id="sceneStatus" role="status"></p>
+  <button id="runScene" hidden>Run on this device</button>
+</div>
+</div>
+<div class="block chart"><div class="kicker">Light distribution</div><canvas class="hist" id="hist" width="640" height="160" aria-label="Brightness histogram before and after"></canvas><div class="key"><span id="keyRef">Original</span><span id="keyAdj">Natural</span></div></div>
+<div class="block adjustments">
+<div class="logic"><span class="dot"></span><span id="advice">Regional color and shadow detail</span></div>
+<div class="control"><div class="row"><label for="cast">Remove tint</label><output id="castOut" for="cast"></output></div><input type="range" min="0" max="100" value="100" id="cast"></div>
+<div class="control"><div class="row"><label for="blacks">Black depth</label><output id="blacksOut" for="blacks"></output></div><input type="range" min="0" max="150" value="100" id="blacks"></div>
+<div class="control"><div class="row"><label for="light">Midtone light</label><output id="lightOut" for="light"></output></div><input type="range" min="-50" max="50" value="0" id="light"></div>
+<div class="control"><div class="row"><label for="saturation">Saturation</label><output id="saturationOut" for="saturation">0</output></div><input type="range" min="-100" max="100" value="0" id="saturation"></div>
+<div class="control recovery">
+  <div class="row"><label for="warm">Recover warm light</label><button id="warmAuto" aria-pressed="true" aria-label="Automatic warm light recovery">Auto</button><output id="warmOut" for="warm">0%</output></div>
+  <input type="range" min="0" max="100" value="0" id="warm" aria-describedby="warmHint">
+  <p id="warmHint"></p>
+</div>
+</div>
+<div class="block detail">
+<div class="detail-head"><h2>Detail</h2><button id="clearDetail" hidden title="Clear sharpening and depth only">Clear</button><button id="pop" aria-pressed="false" title="Toggle the sharpening and depth preset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3C9 10 8 11 2 12c6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9Z" fill="currentColor"/><path d="M19 2v6m-3-3h6"/></svg>Pop</button></div>
+<div class="control"><div class="row"><label for="sharp">Sharpening</label><output id="sharpOut" for="sharp"></output></div><input type="range" min="0" max="100" value="0" id="sharp" title="Bring out fine edges"></div>
+<div class="control"><div class="row"><label for="depth">Depth</label><output id="depthOut" for="depth"></output></div><input type="range" min="0" max="100" value="0" id="depth" title="Increase local contrast across nearby tones"></div>
+</div>
+<div class="block eyedrop"><div class="kicker">Set a reference</div>
+<div id="samplers"><button id="neutral" class="outline" aria-pressed="false"><svg><use href="#pipette"/></svg>Neutral</button><button id="black" class="outline" aria-pressed="false"><svg><use href="#pipette"/></svg>Black</button></div>
+<p id="sampleHelp" class="note">Choose a dropper, then tap the part of the image that should be gray, white or black.</p></div>
+<div class="block origin"><div class="kicker" id="mode">Auto correction</div><p id="sourceNote"></p><p class="note">Processed on this device. Save PNG keeps the original dimensions.</p></div>
+</aside>
+</main>
+<div id="notice" role="status" hidden></div>
+<dialog id="guide" aria-labelledby="guideHeading"><div class="guide-body">
+<div class="row"><h2 id="guideHeading">How to use AuraColor 4K</h2><button id="closeHelp" class="outline" autofocus>Close</button></div>
+<p>Drag the divider to compare each original with a preview of <b>AuraLume Quality 4K</b>. Choose <b>Try demo</b> to edit the original locally. Open <b>4K</b> to download the pre-rendered result or save your own edits on this device. Use <b>Undo</b> (⌘Z or Ctrl+Z) to reverse an edit. Add Shift to redo. Each image keeps up to 50 steps until you start over or reload.</p>
+<p>Choose <b>Upload image</b> or drop a PNG, JPG or WebP anywhere on this page. You can open multiple images up to 25 megapixels each. Use <b>Wipe</b> and drag across the image to compare.</p>
+<p><b>Natural</b> estimates tints separately in shadows, midtones and highlights. Black depth also brings out texture. Choose <b>Adaptive</b> for a whole-image correction. For a more reliable reference, tap <b>Neutral</b> and pick something you know was gray or white.</p>
+<p><b>Scene-aware</b> adds object and depth estimates to Natural. Compare against <b>Natural</b> to see the difference. <b>Preserve lighting</b> protects colored light and reflections. You can turn it off to compare.</p>
+<p>Demos load a small scene map. For your own photos, choose <b>Run on this device</b> to download about 101 MB on first use. The browser can cache these files. Analysis stays on your device. <a href="scene-licenses/models.txt" target="_blank" rel="noopener">Model credits</a></p>
+<p><b>Saturation</b> changes color intensity across the image. Zero preserves the corrected colors. At −100 the result is grayscale.</p>
+<p><b>Recover warm light</b> compares the original with the correction. <b>Auto</b> looks for warm highlights that lost color, like sunlit snow or lanterns. Drag the slider for manual recovery. Click the active Auto button to turn recovery off, then click it again to restore automatic detection. A manual Neutral reference, zero tint removal or turning off Preserve lighting in Scene-aware pauses Auto.</p>
+<p>With Natural on, compare against <b>Adaptive</b> or <b>Original</b>. In Adaptive, <b>First pass</b> shows the basic correction before the extra shadow adjustment. Reduce <b>Remove tint</b> if a deliberate warm or pastel color starts to fade.</p>
+<p>Tap <b>Pop</b> to sharpen fine edges and add depth with local contrast. Choose <b>Color only</b> to see just the difference those controls make. Use <b>Clear</b> to keep your color edits and remove both effects.</p>
+<p><b>Save PNG</b> exports the finished image at its original dimensions. Save your edits before closing the tab or choosing Start over.</p>
+<p class="note">STUDIO_EXPORT_HELP</p>
+<p id="offlineStatus" role="status">Preparing this editor for offline use…</p>
+<p>For a compact, single-file copy, <a href="/community/" download="AuraColor-4K-Community.html">download the offline editor</a> or <a href="/community/" target="_blank" rel="noopener">open Community</a>.</p>
+</div></dialog>
+<dialog id="projectsDialog" aria-labelledby="projectTitle"><div class="guide-body">
+  <div class="row"><h2 id="projectTitle">My projects</h2><button id="closeProjects" class="outline" autofocus>Close</button></div>
+  <p id="cloudStatus" role="status" hidden></p>
+  <section id="signInPanel" hidden>
+    <p>Keep your original image and adjustments together. Open them again on a device with your passkey.</p>
+    <div class="actionRow"><button class="primary" id="signIn">Sign in</button><button class="outline" id="register">Create passkey</button></div>
+    <p class="note">Passkeys are specific to AuraColor. Creating a passkey starts a new account. Keep it backed up. If you lose your passkey, you lose access to its projects.</p>
+  </section>
+  <section id="shelf" hidden>
+    <div class="row"><span id="savedCount"></span><button id="signOut">Sign out</button></div>
+    <div id="savePanel" hidden>
+      <label for="projectName">Name this version</label>
+      <input id="projectName" type="text" autocomplete="off" required maxlength="80">
+      <p>Save a new copy of this image and its adjustments. The original file includes any embedded metadata. Maximum 10 MiB.</p>
+      <button id="saveProject" class="primary">Save project</button>
+    </div>
+    <ul id="savedList"></ul>
+    <p id="shelfEmpty">Open an image and choose Projects to save it here.</p>
+  </section>
+</div></dialog>
+<button id="export4k" class="outline" aria-label="4K export options" aria-haspopup="dialog" aria-controls="exportDialog" title="4K export options" hidden>4K</button>
+<dialog id="exportDialog" aria-labelledby="exportTitle">
+  <div class="guide-body">
+    <div class="row">
+      <h2 id="exportTitle">Export PNG</h2>
+      <button id="closeExport" class="outline" autofocus>Close</button>
+    </div>
+    <section aria-labelledby="standardTitle">
+      <div class="row">
+        <h3 id="standardTitle">On this device</h3>
+        <span id="localDimensions"></span>
+      </div>
+      <p id="standardInfo"></p>
+      <button id="local4k" class="primary" aria-describedby="standardInfo">
+        <svg aria-hidden="true"><use href="#down"/></svg>Save standard 4K PNG
+      </button>
+    </section>
+    <section id="demoResult" aria-labelledby="demoTitle" hidden>
+      <div class="row">
+        <h3 id="demoTitle">AuraLume Quality 4K</h3>
+        <span>3,840 × 3,840</span>
+      </div>
+      <p>Pre-rendered from the original demo at 100% grade. Your edits stay in the on-device export above.</p>
+      <a class="outline" id="demoDownload" download>
+        <svg aria-hidden="true"><use href="#down"/></svg>Download demo 4K PNG
+      </a>
+      <p id="demoOffline" hidden>Reconnect to download the saved demo. You can still export your edits offline.</p>
+    </section>
+    <section id="onlineResult" aria-labelledby="engineLabel">
+      <div class="row">
+        <label id="engineLabel" for="engineMode">AuraLume v2</label>
+        <span id="connection" role="status"></span>
+      </div>
+      <select id="engineMode" aria-describedby="modeHelp">
+        <option value="grade">Auto grade</option>
+        <option value="classic" selected>Grade + Classic 4K</option>
+        <option value="turbo">Grade + Turbo 4K</option>
+        <option value="fast">Grade + Fast 4K</option>
+        <option value="quality">Grade + Quality 4K</option>
+      </select>
+      <p id="modeHelp"></p>
+      <div id="gradeControl">
+        <div class="row">
+          <label for="gradeStrength">Grade strength</label>
+          <output for="gradeStrength" id="gradeAmount">100%</output>
+        </div>
+        <input id="gradeStrength" type="range" min="0" max="100" step="1" value="100" aria-describedby="transfer">
+      </div>
+      <label id="keepGradeRow" hidden>
+        <input id="keepGrade" type="checkbox" aria-describedby="transfer">Keep my grade
+      </label>
+      <p id="transfer">Send <span id="pixelSource">this edited image</span> to <span id="destination"></span> <span id="renderAction">for automatic grading in memory.</span> The filename and original metadata stay on your device.</p>
+      <button id="render" class="outline" aria-describedby="transfer">Send pixels &amp; save PNG</button>
+    </section>
+    <button id="cancel" class="outline" hidden>Cancel</button>
+    <div id="engineStatus" tabindex="-1" role="status" aria-live="polite" aria-atomic="true"></div>
+    <template id="monthlyLimit">
+      <strong>AuraLume monthly limit</strong>
+      There isn’t enough time left for this image. The shared 100 minutes reset on <span class="reset-date">the first of next month</span> at 00:00 UTC. Local editing and PNG export are still available.
+      <div class="contact-options">
+        Need more time?
+        <a href="mailto:auny@aunysillyme.com?subject=AuraColor%204K%20-%20More%20AuraLume%20time">Email Auny</a>
+        <a href="https://x.com/messages/compose?recipient_id=153438388" target="_blank" rel="noopener noreferrer">DM Auny on X</a>
+      </div>
+    </template>
+  </div>
+</dialog>
+
+<script src="local.js"></script>
+<script src="editor.js"></script>
+<!-- PROJECTS_SCRIPT -->
+<script src="export.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "name": "auracolor-4k",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Edit color, compare pixels and resize photos to 4K offline. A browser image editor with a TypeScript plugin API.",
@@ -35,11 +35,15 @@
     "build": "tsc && node scripts/bundle.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs && node tests/unified.mjs",
-    "test:connected": "node tests/connected.mjs"
+    "test:connected": "node tests/connected.mjs",
+    "fetch:studio": "node scripts/media.mjs && node scripts/scene.mjs fetch",
+    "build:studio": "npm run build && node scripts/studio.mjs",
+    "test:studio": "node scripts/test-studio.mjs"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
+    "@simplewebauthn/browser": "14.2.0",
     "esbuild": "0.28.2",
-    "playwright-core": "1.66.1"
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
   }
 }

@@ -1,6 +1,6 @@
 # Add a filter
 
-A plugin edits RGB on a working copy after the manual corrections. The editor restores the original alpha channel after each plugin. The menu currently lets a user choose one plugin at a time.
+This interface belongs to the compact Community HTML. A plugin edits RGB on a working copy after the manual corrections. The editor restores the original alpha channel after each plugin. The menu lets a user choose one plugin at a time. The full website's color and detail tools live in [studio/local.js](../studio/local.js).
 
 1. Define the plugin in [src/core.ts](../src/core.ts) before the `plugins` array.
 2. Give it a unique ID and a readable name.

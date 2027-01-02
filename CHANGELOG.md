@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## [0.3.0] - 2027-01-02
+
+### Added
+
+- Build the full website editor from public source, including ten demos, multiple open images, Natural and Adaptive correction, Scene-aware editing, responsive slider previews and offline reloads.
+- Run the studio locally with `npm run fetch:studio` and `npm run build:studio`. The optional connected build includes the Projects and render clients. The hosted services and proprietary AuraLume processor stay separate.
+- Undo and redo up to 50 edits per open image. The compact HTML now also offers Turbo, Grade strength and Keep my grade for online enlargement.
+
+### Changed
+
+- Download saved 4K Quality results for built-in studio demos or export your own edits locally. The compact Stillwater demo stays local. Neither uses render minutes.
 
 - Use `https://auracolor.aunysillyme.dev` for the official site and for opt-in renders from newly downloaded copies. Older downloads still work offline. Download a fresh copy from [Community](https://auracolor.aunysillyme.dev/community/) to use online renders.
 
