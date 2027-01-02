@@ -1,4 +1,6 @@
 // Only the explicit fetch command contacts the public site. The build is local.
+import { gunzipSync } from 'node:zlib'
+import { dynamicMaskShape } from '../studio/scene/mask-shape.mjs'
 import { build } from 'esbuild'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -89,6 +91,13 @@ export async function buildScene(out, assetsRoot = cache) {
 // parity separately so contributors can still run their own builds.
 async function verify(out) {
   for (const [name, pin] of assets()) checked(name, await readFile(join(out, name)), pin)
+  // Reproduce the browser normalization and compare with a model serialized
+  // independently by ONNX. This checks every byte, including all weights.
+  const packed = await Promise.all(files.seg.parts.map(name=>readFile(join(out,'scene-models',name))))
+  const decoded = checked('DETR',gunzipSync(Buffer.concat(packed)),{digest:files.seg.digest})
+  checked('DETR dynamic masks',dynamicMaskShape(decoded,files.seg.digest),{
+    bytes:86_559_022,digest:'b5fa385c39af4c4edf27e94a6151ab7c3498ad84cb8c9eefdceac53b6be654a2'
+  })
   for (const [name, digest] of Object.entries(bundles)) {
     checked(name, await readFile(join(out, name)), { digest })
   }

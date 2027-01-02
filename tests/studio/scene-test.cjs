@@ -4,8 +4,12 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  const ctx=await browser.newContext()
  const page=await ctx.newPage()
  let posts=0,modelParts=0
+ const shapeWarnings=[]
  page.on('request',req=>{if(req.method()==='POST')posts++;if(req.url().includes('/scene-models/'))modelParts++})
- page.on('console',msg=>{if(msg.type()==='error')console.log('error',msg.text().slice(0,240))})
+ page.on('console',msg=>{
+   if(/VerifyOutputSizes|Expected shape .*actual shape/i.test(msg.text()))shapeWarnings.push(msg.text())
+   if(msg.type()==='error')console.log('error',msg.text().slice(0,240))
+ })
  const target=process.argv[2]==='live'?'https://auracolor.aunysillyme.dev/':'http://localhost:8787/'
  const scene=async()=>{
   await page.locator('#file').setInputFiles({name:'test.webp',mimeType:'image/webp',buffer:require('fs').readFileSync('dist/studio/coast.webp')})
@@ -16,6 +20,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
   console.log(await page.textContent('#notice'),await page.textContent('#sceneStatus'))
   assert(await page.isVisible('#lightChoice'))
   assert(await page.isEnabled('#save'))
+  assert.deepEqual(shapeWarnings,[],'Unexpected ONNX output shape warning')
  }
  try {
   await page.goto(target)

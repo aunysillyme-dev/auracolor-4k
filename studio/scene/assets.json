@@ -123,6 +123,6 @@
   },
   "bundles": {
     "scene-client.js": "0070d4c858350126667360a05566a545cc38d97a2bf57b44b10992a32a7afaf6",
-    "scene-worker.js": "b22115994d3ea6fd6f8b9ae01b631d36d9b71016557c60fc9896fcb2cfb349ef"
+    "scene-worker.js": "1eeed8b82d1c753f3ebb0c924a7807b83878995f8f9f089e5e9ffb6fef67ce04"
   }
 }

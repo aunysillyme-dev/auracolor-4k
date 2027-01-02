@@ -30,6 +30,16 @@ node scripts/scene.mjs verify build/scene-test
 
 `verify` checks all 30 assets and the two built scripts against the release pins. If a check fails, confirm the source revision, lockfile and asset directory. A changed script can still be built for development. Only update release pins after reviewing and testing the change. If a public asset disappears, use a verified offline copy. Avoid shipping partial output from an interrupted build.
 
+## Variable mask sizes
+
+The image input keeps its aspect ratio, rounded to the model stride. DETR produces one mask per query at a quarter of that input size along each axis. The pinned export declared 16 × 16 on both `pred_masks` and its pre-Cast value, `graph_output_cast_2`. A 640 × 640 input produces 160 × 160 masks. A landscape or portrait image needs independent values for height and width.
+
+After the normal integrity checks, the [worker](../studio/scene/scene-worker.mjs) uses a [model-specific metadata correction](../studio/scene/mask-shape.mjs). It clears the two fixed dimensions in both records, preserving the tensor rank, batch and query dimensions. [ONNX allows independent unknown dimensions](https://onnx.ai/onnx/repo-docs/IR.html#static-tensor-shapes). The correction operates only on the decompressed worker buffer. The original files remain byte-identical in the browser cache. No resampling or warning filter is involved.
+
+The offsets belong to one exact export. For any model replacement, check the declarations again and retire the correction if the new export is already dynamic. Never update the offsets or reference digest just to pass verification. To reproduce the reference with the ONNX library, load the original FP16 model, clear `dim_value` on axes 2 and 3 of those two records with `ClearField`, run the ONNX checker and serialize the model. The scene verify command compares the entire corrected model with that independently generated SHA-256. It also checks the original packed parts and both browser bundles.
+
+Serve the connected studio on localhost port 8787, then run `node tests/studio/scene-test.cjs` in the project root with sandboxed Chromium. The test fails on an ONNX output-size warning and checks online and cached offline inference. For a replacement model, also compare class IDs, confidence, labels and depth for square, portrait and landscape inputs.
+
 ## Source and credits
 
 - The [MIT license](../LICENSE) covers Auny LLC's browser source. [The client](../studio/scene/scene-client.mjs) selects a demo map or starts [the worker](../studio/scene/scene-worker.mjs). [Inference](../studio/scene/inference.mjs) produces class, confidence and relative depth maps. [Rendering](../studio/scene/render.mjs) applies them to the Natural result. [Data loading](../studio/scene/scene-data.mjs) handles integrity, decompression and demo decoding.
